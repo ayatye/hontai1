@@ -324,6 +324,12 @@
       img: "/honntai/images/kyaragazou/sabaibagazou/sinndou.jpeg",
       alt: "神童の画像",
     },
+    {
+      name: "編集者",
+      url: "/honntai/sabaiba/hennsyuusya/hennsyuusya.html",
+      img: "/honntai/images/kyaragazou/sabaibagazou/hennsyuusya.jpeg",
+      alt: "編集者の画像",
+    },
   ];
 
   // ハンター一覧データ（画像付き）

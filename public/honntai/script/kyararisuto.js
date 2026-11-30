@@ -265,6 +265,11 @@ const survivors = [
     url: "/honntai/images/kyaragazou/sabaibagazou/sinndou.jpeg",
     link: "/honntai/sabaiba/sinndou/sinndou.html",
   },
+  {
+    name: "編集者",
+    url: "/honntai/images/kyaragazou/sabaibagazou/hennsyuusya.jpeg",
+    link: "/honntai/sabaiba/hennsyuusya/hennsyuusya.html",
+  },
 ];
 
 const hunters = [
