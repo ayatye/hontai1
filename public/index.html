@@ -78,53 +78,156 @@
         }
       }
 
-      /* 新サバイバー「編集者」バナーは手記の加筆バナー（茶×金）と被らないよう、原稿のインクをイメージした青系に差し替え */
-      .souen-banner-wrap--editor {
-        margin-bottom: 18px;
+      /* 新サバイバー「編集者」ヒーローバナー（手記の加筆バナーとは別デザイン。キャラ画像入りの角丸カード） */
+      .newchar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 0 0 18px;
+        padding: 16px 20px;
+        text-decoration: none;
+        border-radius: 14px;
+        overflow: hidden;
+        background: linear-gradient(120deg, #12324a 0%, #1d4e68 55%, #2a6a86 100%);
+        border: 1px solid #3f7fa0;
+        box-shadow: 0 6px 18px rgba(18, 50, 74, 0.28);
       }
-      .souen-banner-wrap--editor .souen-attn-bar {
-        background: #1d4e68;
+      /* 原稿っぽい薄い横罫線 */
+      .newchar::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 13px,
+          rgba(255, 255, 255, 0.04) 13px,
+          rgba(255, 255, 255, 0.04) 14px
+        );
       }
-      .souen-banner-wrap--editor .souen-ribbon span {
-        background: #4f93b8;
-        color: #06243a;
+      .newchar__tag {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        z-index: 2;
+        font-family: "Noto Serif JP", serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        color: #0a2537;
+        background: #8fd0ec;
+        padding: 3px 10px;
+        border-radius: 999px;
       }
-      .souen-banner-wrap--editor .souen-arr {
-        color: #4f93b8;
-        filter: drop-shadow(0 0 4px rgba(79, 147, 184, 0.6));
+      .newchar__photo {
+        flex: 0 0 auto;
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 2px solid #8fd0ec;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        z-index: 1;
       }
-      .souen-banner-wrap--editor .bc-badge {
-        color: #1a5276;
-        border-color: #5aa0c4;
-        background: rgba(90, 160, 196, 0.12);
+      .newchar__photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
       }
-      .souen-banner-wrap--editor .bc-hl {
-        color: #1a5276;
+      .newchar__body {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+        flex: 1;
+        z-index: 1;
       }
-      .souen-banner-wrap--editor .bc-hl::after {
-        background: linear-gradient(90deg, #4f93b8, #7fc0e0, #4f93b8);
+      .newchar__eyebrow {
+        font-family: "Noto Serif JP", serif;
+        font-size: 11px;
+        letter-spacing: 0.2em;
+        color: #bfe6f5;
       }
-      .souen-banner-wrap--editor .bc-eyebrow {
-        color: rgba(26, 82, 118, 0.65);
+      .newchar__title {
+        font-family: "Noto Serif JP", serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.2;
       }
-      .souen-banner-wrap--editor .bc-from {
-        color: rgba(26, 82, 118, 0.5);
+      .newchar__desc {
+        font-size: 12px;
+        color: #dcefff;
+        opacity: 0.9;
+        line-height: 1.5;
       }
-      .souen-banner-wrap--editor .bc-stat-num {
-        color: #1a5276;
+      .newchar__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 4px;
       }
-      .souen-banner-wrap--editor .bc-tag {
-        color: #1a5276;
-        border-color: rgba(80, 150, 190, 0.35);
-        background: rgba(100, 170, 205, 0.1);
+      .newchar__tags span {
+        font-size: 10px;
+        color: #eaf8ff;
+        border: 1px solid rgba(143, 208, 236, 0.5);
+        background: rgba(143, 208, 236, 0.14);
+        padding: 2px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
       }
-      .souen-banner-wrap--editor .souen-banner-c:hover .bc-tag {
-        background: rgba(100, 170, 205, 0.18);
-        border-color: rgba(80, 150, 190, 0.55);
+      .newchar__cta {
+        flex: 0 0 auto;
+        align-self: center;
+        z-index: 1;
+        font-family: "Noto Serif JP", serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        color: #0a2537;
+        background: #8fd0ec;
+        padding: 10px 16px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+        transition: background 0.25s, transform 0.25s;
       }
-      .souen-banner-wrap--editor .bc-btn {
-        background: #1d4e68;
-        border-color: #5aa0c4;
+      .newchar:hover .newchar__cta {
+        background: #b6e4f6;
+        transform: translateX(2px);
+      }
+      .newchar__arrow {
+        transition: transform 0.25s;
+      }
+      .newchar:hover .newchar__arrow {
+        transform: translateX(3px);
+      }
+      @media (max-width: 768px) {
+        .newchar {
+          flex-wrap: wrap;
+          gap: 12px;
+          padding: 14px 14px 16px;
+        }
+        .newchar__photo {
+          width: 60px;
+          height: 60px;
+        }
+        .newchar__body {
+          flex: 1 1 60%;
+        }
+        .newchar__title {
+          font-size: 17px;
+        }
+        .newchar__cta {
+          flex: 1 1 100%;
+          justify-content: center;
+          order: 3;
+        }
       }
     </style>
   </head>
@@ -311,91 +414,39 @@
           </div>
           -->
 
-          <!-- 新サバイバー「編集者」注目バナー（既存 souen / bc-* スタイルを流用。手記の加筆と被らないよう青系に） -->
-          <div class="souen-banner-wrap souen-banner-wrap--editor">
-            <!-- 上部アテンションバー -->
-            <div class="souen-attn-bar">
-              <div class="souen-attn-dot"></div>
-              <div class="souen-attn-dot"></div>
-              <div class="souen-attn-dot"></div>
-              <span class="souen-attn-text"
-                >🆕 新サバイバー「編集者」ロイ・カフィ 先行攻略を公開</span
+          <!-- 新サバイバー「編集者」ヒーローバナー（手記の加筆バナーとは別デザイン） -->
+          <a
+            href="/honntai/sabaiba/hennsyuusya/hennsyuusya.html"
+            class="newchar"
+          >
+            <span class="newchar__tag">NEW SURVIVOR</span>
+            <span class="newchar__photo">
+              <img
+                src="/honntai/images/kyaragazou/sabaibagazou/hennsyuusya.jpeg"
+                alt="編集者 ロイ・カフィ"
+                width="120"
+                height="120"
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+            <span class="newchar__body">
+              <span class="newchar__eyebrow">新サバイバー 先行攻略</span>
+              <span class="newchar__title">「編集者」ロイ・カフィ</span>
+              <span class="newchar__desc"
+                >修訂エリアでハンターを減速・気絶させる妨害型。方向修訂・締切の立ち回りを解説。</span
               >
-              <div class="souen-attn-dot"></div>
-              <div class="souen-attn-dot"></div>
-              <div class="souen-attn-dot"></div>
-            </div>
-
-            <!-- コーナーリボン -->
-            <div class="souen-ribbon"><span>NEW</span></div>
-
-            <!-- 右の跳ねる矢印 -->
-            <div class="souen-arrow-right">
-              <span class="souen-arr">›</span>
-              <span class="souen-arr">›</span>
-              <span class="souen-arr">›</span>
-            </div>
-
-            <!-- バナー本体 -->
-            <div class="souen-glow-wrap">
-              <a
-                href="/honntai/sabaiba/hennsyuusya/hennsyuusya.html"
-                class="souen-banner-c"
-              >
-                <div class="bc-bg"></div>
-                <div class="bc-shimmer"></div>
-                <div class="bc-shimmer2"></div>
-                <div class="bc-line-t"></div>
-                <div class="bc-line-b"></div>
-
-                <div class="bc-inner">
-                  <!-- 左 -->
-                  <div class="bc-left">
-                    <span class="bc-badge">NEW SURVIVOR</span>
-                    <span class="bc-icon">✒️</span>
-                    <span class="bc-from">第五録 攻略</span>
-                  </div>
-
-                  <!-- 中央 -->
-                  <div class="bc-center">
-                    <p class="bc-eyebrow">新サバイバー 先行攻略</p>
-                    <p class="bc-title">
-                      <span class="bc-hl">編集者</span> ロイ・カフィ
-                    </p>
-                    <div class="bc-tags">
-                      <span class="bc-tag">📝 外在特質</span>
-                      <span class="bc-tag">🗺️ 修訂エリア</span>
-                      <span class="bc-tag">↔️ 方向修訂</span>
-                      <span class="bc-tag">💤 注釈（気絶）</span>
-                      <span class="bc-tag">⏳ 締切</span>
-                    </div>
-                  </div>
-
-                  <!-- 右 -->
-                  <div class="bc-right">
-                    <div class="bc-stats">
-                      <div class="bc-stat">
-                        <span class="bc-stat-num">3</span>
-                        <span class="bc-stat-label">外在特質</span>
-                      </div>
-                      <div class="bc-stat">
-                        <span class="bc-stat-num">2</span>
-                        <span class="bc-stat-label">固有スキル</span>
-                      </div>
-                      <div class="bc-stat">
-                        <span class="bc-stat-num">12月</span>
-                        <span class="bc-stat-label">実装予定</span>
-                      </div>
-                    </div>
-                    <span class="bc-btn">
-                      攻略を見る
-                      <span class="bc-arrow">→</span>
-                    </span>
-                  </div>
-                </div>
-              </a>
-            </div>
-          </div>
+              <span class="newchar__tags">
+                <span>修訂エリア</span>
+                <span>方向修訂</span>
+                <span>注釈（気絶）</span>
+                <span>締切</span>
+              </span>
+            </span>
+            <span class="newchar__cta"
+              >攻略を見る <span class="newchar__arrow">→</span></span
+            >
+          </a>
 
           <!-- 新モード「手記の加筆」注目バナー（既存 souen / bc-* スタイルを流用） -->
           <div class="souen-banner-wrap">
