@@ -1270,6 +1270,27 @@ h2 {
 .news-hero--zadankai .news-hero__card { border-color: #f0dcc8; }
 .news-hero--zadankai .news-hero__list li::before { background: #d9675a; }
 .news-hero__badge--zadankai { background: #d9675a; animation: none; }
+/* 座談会カードは公式イラストを横長バナーで表示 */
+.news-hero__card.news-hero__card--zadankai {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto auto;
+}
+.news-hero__img.news-hero__img--banner {
+  grid-row: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 726 / 310;
+  max-height: 240px;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+@media (max-width: 768px) {
+  .news-hero__card.news-hero__card--zadankai { grid-template-columns: 1fr; }
+  .news-hero__img.news-hero__img--banner { width: 100%; height: auto; grid-row: auto; }
+  .news-hero--zadankai .news-hero__more { grid-column: 1; }
+}
 .tyousei-hero__label {
   margin: 0 0 6px;
   font-size: 0.85em;
