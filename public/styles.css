@@ -1270,25 +1270,23 @@ h2 {
 .news-hero--zadankai .news-hero__card { border-color: #f0dcc8; }
 .news-hero--zadankai .news-hero__list li::before { background: #d9675a; }
 .news-hero__badge--zadankai { background: #d9675a; animation: none; }
-/* 座談会カードは公式イラストを横長バナーで表示 */
+/* 座談会カード：PCは左にイラスト・右に要点、スマホは縦並び */
 .news-hero__card.news-hero__card--zadankai {
-  grid-template-columns: 1fr;
-  grid-template-rows: auto auto auto;
+  grid-template-columns: minmax(0, 46%) 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
 }
 .news-hero__img.news-hero__img--banner {
-  grid-row: auto;
+  grid-row: 1 / 3;
   width: 100%;
   height: auto;
-  aspect-ratio: 726 / 310;
-  max-height: 240px;
+  aspect-ratio: 726 / 292;
   object-fit: cover;
-  object-position: center 40%;
   border-radius: 8px;
-  margin-bottom: 8px;
 }
 @media (max-width: 768px) {
-  .news-hero__card.news-hero__card--zadankai { grid-template-columns: 1fr; }
-  .news-hero__img.news-hero__img--banner { width: 100%; height: auto; grid-row: auto; }
+  .news-hero__card.news-hero__card--zadankai { grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
+  .news-hero__img.news-hero__img--banner { width: 100%; height: auto; grid-row: auto; margin-bottom: 6px; }
   .news-hero--zadankai .news-hero__more { grid-column: 1; }
 }
 .tyousei-hero__label {

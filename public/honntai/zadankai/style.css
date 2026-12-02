@@ -198,3 +198,17 @@ main {
 .zd-top-img{display:block;width:100%;height:auto}
 .zd-credit{position:absolute;right:8px;top:6px;line-height:1.4;font-size:10px;color:#fff;background:rgba(0,0,0,.35);padding:1px 6px;border-radius:4px}
 .zd-board.zd-board--withimg{margin-top:22px;z-index:1}
+
+/* スマホ：絞り込みタブは画面に張り付けない＆横スクロール1行でコンパクトに */
+@media (max-width: 768px) {
+  .zd-tabs { position: static; margin: 18px 0 0; padding: 6px 0; }
+  .zd-tabrow { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+  .zd-tabrow::-webkit-scrollbar { display: none; }
+  .zd-chip { flex-shrink: 0; padding: 4px 10px; font-size: 12.5px; }
+  .zd-chip:hover { transform: none; }
+}
+@media (max-width: 600px) {
+  .zd-wrap { padding: 16px 4px 32px; }
+  .zd-sheet { padding: 22px 6px 6px; }
+  .zd-inner { padding: 2px 8px; }
+}
