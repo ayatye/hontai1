@@ -1257,6 +1257,19 @@ h2 {
 .news-hero--tyousei .news-hero__more { color: #0f766e; }
 .news-hero--tyousei .news-hero__card { border-color: #ccfbf1; }
 .news-hero__badge--tyousei { background: #0f766e; animation: none; }
+
+/* 座談会まとめ(公式座談会のクリップボード風の色) */
+.news-hero--zadankai {
+  background: linear-gradient(135deg, #f7ecdc 0%, #fffaf3 60%);
+  border-color: #d9785f;
+  box-shadow: 0 6px 18px rgba(185, 95, 73, 0.15);
+}
+.news-hero--zadankai .news-hero__title { color: #5a3d32; }
+.news-hero--zadankai .news-hero__month,
+.news-hero--zadankai .news-hero__more { color: #b95f49; }
+.news-hero--zadankai .news-hero__card { border-color: #f0dcc8; }
+.news-hero--zadankai .news-hero__list li::before { background: #d9675a; }
+.news-hero__badge--zadankai { background: #d9675a; animation: none; }
 .tyousei-hero__label {
   margin: 0 0 6px;
   font-size: 0.85em;

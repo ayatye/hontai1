@@ -42,6 +42,7 @@ const HIDARI_MENU = [
 
 // ===== 最近の更新(新しい順。5件くらいがちょうどいい) =====
 const KOUSIN = [
+  { date: "2026-12-02", title: "2026年11月 第五人格座談会まとめを追加", link: "/honntai/zadankai/2026-11.html" },
   { date: "2026-11-30", title: "新サバイバー「編集者」ロイ・カフィ攻略を追加", link: "/honntai/sabaiba/hennsyuusya/hennsyuusya.html" },
   { date: "2026-11-26", title: "最新情報：11/26アップデート", link: "/honntai/saisinn/saisinn.html" },
   { date: "2026-11-26", title: "手記の加筆：燐光症11/26調整", link: "/honntai/shukikahitsu/shukikahitsu.html" },
