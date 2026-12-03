@@ -42,14 +42,12 @@ const HIDARI_MENU = [
 
 // ===== 最近の更新(新しい順。5件くらいがちょうどいい) =====
 const KOUSIN = [
+  { date: "2026-12-03", title: "最新情報：12/3アップデート", link: "/honntai/saisinn/saisinn.html" },
   { date: "2026-12-03", title: "手記の加筆：新叙事手法・燐光症ハンターモード", link: "/honntai/shukikahitsu/shukikahitsu.html" },
+  { date: "2026-12-03", title: "第五カレンダー：12/3アプデ・IJL最終週", link: "/honntai/karenda/karenda.html" },
   { date: "2026-12-02", title: "2026年11月 第五人格座談会まとめを追加", link: "/honntai/zadankai/2026-11.html" },
   { date: "2026-11-30", title: "新サバイバー「編集者」ロイ・カフィ攻略を追加", link: "/honntai/sabaiba/hennsyuusya/hennsyuusya.html" },
-  { date: "2026-11-26", title: "最新情報：11/26アップデート", link: "/honntai/saisinn/saisinn.html" },
-  { date: "2026-11-26", title: "手記の加筆：燐光症11/26調整", link: "/honntai/shukikahitsu/shukikahitsu.html" },
-  { date: "2026-11-26", title: "第五カレンダー：11/26アプデ・IJL Week6", link: "/honntai/karenda/karenda.html" },
-  { date: "2026-11-20", title: "最新情報：11/19アップデート", link: "/honntai/saisinn/saisinn.html" },
-  { date: "2026-11-20", title: "コピーキャット：霊体状態の新機能", link: "/honntai/kopiki/kopiki.html" },
+  { date: "2026-11-26", title: "最新情報：11/26アップデート", link: "/honntai/saisinn/2026-11.html" },
 ];
 
 (function () {
