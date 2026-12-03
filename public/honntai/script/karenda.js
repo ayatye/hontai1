@@ -170,11 +170,17 @@
       { t: "ローソンコラボ開始", type: "korabo", s: "2026-10-27", e: "2026-10-27", link: "/honntai/idv-program-slider/2026bunkiten.html" },
       { t: "アニメイトカフェコラボ開始（池袋・天王寺・名古屋）", type: "korabo", s: "2026-12-12", e: "2026-12-12", link: "/honntai/idv-program-slider/2026bunkiten.html" },
       { t: "ウェンディーズコラボ開始", type: "korabo", s: "2026-12-17", e: "2026-12-17", link: "/honntai/idv-program-slider/2026bunkiten.html" },
+      // 2026/12/03 アップデート告知より
+      { t: "UR衣装再登場（「悪夢」-「淵」・探鉱者・昆虫学者）", type: "ibento", s: "2026-12-03", e: "2027-01-03", link: "/honntai/ibento/ibento.html" },
+      { t: "手記の加筆【燐光症】ハンターモード開放", type: "ibento", s: "2026-12-03", e: "2026-12-03", link: "/honntai/shukikahitsu/shukikahitsu.html" },
+      { t: "キャラの日 二次開放（夜の番人）", type: "ibento", s: "2026-12-11", e: "2026-12-13", link: "/honntai/ibento/ibento.html" },
+      { t: "S45・真髄2 開放（出版編集者-未完成の残像ほか）", type: "ibento", s: "2026-12-10", e: "2026-12-10", link: "/honntai/ibento/ibento.html" },
+      { t: "演繹の星 玩具職人-影下のキャサリン 登場", type: "ibento", s: "2026-12-10", e: "2026-12-10", link: "/honntai/ibento/ibento.html" },
       // 2026/11/26 アップデート告知より
       { t: "感謝祭 期間限定全キャラ開放（「神童」以外）", type: "ibento", s: "2026-11-26", e: "2026-12-06", link: "/honntai/ibento/ibento.html" },
       { t: "感謝祭ショップ再登場（UR衣装10着）", type: "ibento", s: "2026-11-26", e: "2026-12-23", link: "/honntai/ibento/ibento.html" },
       { t: "ゆきのこ「小屋の再建」開放（ガードNo.26-ゆきのこ）", type: "korabo", s: "2026-12-03", e: "2026-12-03", link: "/honntai/korabo/korabo.html" },
-      { t: "遡及シリーズ 心眼-桂冠詩人 登場", type: "ibento", s: "2026-12-03", e: "2026-12-03", link: "/honntai/ibento/ibento.html" },
+      { t: "遡及シリーズ 心眼-桂冠詩人 販売（初週28%オフ）", type: "ibento", s: "2026-12-03", e: "2026-12-30", link: "/honntai/ibento/ibento.html" },
       { t: "キャラの日 二次開放（狂眼）", type: "ibento", s: "2026-11-28", e: "2026-11-29", link: "/honntai/ibento/ibento.html" },
       // 2026/11/19 アップデート告知より
       { t: "感謝祭ウォーミングアップ（ログインで真髄1×10）", type: "ibento", s: "2026-11-19", e: "2026-12-02", link: "/honntai/ibento/ibento.html" },
@@ -226,6 +232,8 @@
           "2026-11-22": [["12:00", "DFM vs FL"], ["14:00", "AXIZ vs QTD"], ["16:00", "SZ vs ZETA"], ["18:00", "AWG vs RC"]],
           "2026-11-28": [["12:00", "ZETA vs AWG"], ["14:00", "FL vs AXIZ"], ["16:00", "QTD vs SZ"], ["18:00", "RC vs DFM"]],
           "2026-11-29": [["12:00", "ZETA vs AXIZ"], ["14:00", "FL vs AWG"], ["16:00", "RC vs SZ"], ["18:00", "QTD vs DFM"]],
+          "2026-12-05": [["12:00", "ZETA vs FL"], ["14:00", "DFM vs SZ"], ["16:00", "AWG vs AXIZ"], ["18:00", "QTD vs RC"]],
+          "2026-12-06": [["12:00", "AXIZ vs SZ"], ["14:00", "AWG vs DFM"], ["16:00", "FL vs QTD"], ["18:00", "ZETA vs RC"]],
         },
       },
       { t: "Fan Meeting＆2026秋季IJL決勝戦「荘園クリスマスマーケット」", s: "2026-12-26", e: "2026-12-28", place: "神戸国際展示場 1・2号館", link: "/honntai/idv-program-slider/2026bunkiten.html" },
