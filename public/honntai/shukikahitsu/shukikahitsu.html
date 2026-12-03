@@ -25,7 +25,7 @@
       name="keywords"
       content="IdentityV,第五人格,手記の加筆,新モード,オルフェウス,墨痕,詞章,災いの女,S0,攻略"
     />
-    <meta name="last-modified" content="2026-09-30" />
+    <meta name="last-modified" content="2026-12-03" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="第五録" />
     <meta
@@ -274,12 +274,15 @@
         <div class="update-history">
           <div class="update-title">📋 更新履歴</div>
           <div class="update-item">
+            <div class="update-date">2026/12/3</div>
+            <div class="update-content">
+              新叙事手法「連鎖叙事」「行進叙事」「偶然叙事」を追加！燐光症でハンターモード開放、ランタンの持続時間が360秒に延長<span class="new-badge">NEW</span>
+            </div>
+          </div>
+          <div class="update-item">
             <div class="update-date">2026/11/5</div>
             <div class="update-content">
-              新シーズン『燐光症』実装！新マップ・新職業「庇護者」・新異象5種・虚妄詞章「ムトゥラの核」・大型バランス調整<span
-                class="new-badge"
-                >NEW</span
-              >
+              新シーズン『燐光症』実装！新マップ・新職業「庇護者」・新異象5種・虚妄詞章「ムトゥラの核」・大型バランス調整
             </div>
           </div>
           <div class="update-item">
@@ -616,7 +619,7 @@
               </div>
             </div>
             <div class="effect-description">
-              地下2階以下を探索中、<strong>「燐光症」に感染</strong>。時間で悪化し、深い階層ほど進行が速い（3段階）。各地の<strong>【薬石粉砕台】で1段階下げられる</strong>。奥へ進むときは自分の感染度にも注意。
+              地下2階以下を探索中、<strong>「燐光症」に感染</strong>。時間で悪化し、深い階層ほど進行が速い（3段階）。各地の<strong>【薬石粉砕台】で1段階下げられる</strong>（粉砕台は1部屋に最大1つ）。奥へ進むときは自分の感染度にも注意。
             </div>
           </div>
         </div>
@@ -861,6 +864,14 @@
         <p class="lead-text">
           各探索の開始時に<strong>低確率でランダムに1種</strong>発動する特殊ルール。対応する物語に入ると参加者全員に種類が通知され、効果はその探索中ずっと有効です。当たりを引くと一気に稼ぎやすくなります。※一部の叙事手法は全難易度では開放されません。
         </p>
+        <div class="feature-description" style="border-left-color:#6c5ce7;">
+          🗺️ <strong>マップ別の叙事手法（12/3時点）</strong>
+          <ul style="margin: 8px 0 0; padding-left: 20px; line-height: 1.8">
+            <li><strong>燐光症</strong>：連鎖叙事／行進叙事／独白叙事／偶然叙事／充溢叙事 が新たに追加</li>
+            <li><strong>災いの女</strong>：連鎖叙事／行進叙事 が新たに追加、充溢叙事を最適化</li>
+          </ul>
+          <span style="font-size:0.9em;color:#636e72;">※一部の叙事手法はまだ全難易度では開放されていません。</span>
+        </div>
         <div class="consumable-grid">
           <div class="consumable-card" style="border-left-color: #0984e3">
             <div class="consumable-header">
@@ -991,11 +1002,11 @@
                       inset: 0;
                     "
                   /><span style="position: relative">📓</span></span
-                >独白叙事<span class="new-badge">NEW</span>
+                >独白叙事
               </div>
             </div>
             <div class="effect-description">
-              出現する異象が<strong>1種類に統一される</strong>。普通では不器用な盗賊または強欲な盗賊に、困難では強欲な盗賊または強欲な盗賊・特殊に置き換わる。相手の手が読めるぶん立ち回りやすい。
+              出現する異象が<strong>1種類に統一される</strong>。<br><strong>災いの女</strong>：普通では不器用な盗賊または強欲な盗賊に、困難では強欲な盗賊または強欲な盗賊・特殊に置き換わる。<br><strong>燐光症</strong>：全ての通常異象が<strong>守銭人形</strong>に置き換わり、異象の生命値が低下。拾われた詞章を取り戻すと<strong>追加物資がドロップ</strong>。相手の手が読めるぶん立ち回りやすい。
             </div>
           </div>
           <div class="consumable-card" style="border-left-color: #00b894">
@@ -1025,11 +1036,113 @@
                       inset: 0;
                     "
                   /><span style="position: relative">📔</span></span
-                >充溢叙事<span class="new-badge">NEW</span>
+                >充溢叙事
               </div>
             </div>
             <div class="effect-description">
-              全異象のステータスが上昇するかわりに、<strong>鍵がかかった精巧な棚が必ず追加で出現</strong>（普通は+1つ、困難は+2つ）。リスクと引き換えに稼ぎが伸びるタイプ。
+              全異象の<strong>生命値が低下し、攻撃力が上昇</strong>（倒しやすいが被ダメが痛い）。そのかわり鍵付きの宝箱が必ず追加で出現する。<br><strong>災いの女</strong>：鍵がかかった精巧な棚が普通は+1つ、困難・悪夢は+2つ。<br><strong>燐光症</strong>：鍵がかかった<strong>URチェスト</strong>が普通は+1個、困難・悪夢は+2個。稼ぎが一気に伸びる当たり枠。
+            </div>
+          </div>
+          <div class="consumable-card" style="border-left-color: #e17055">
+            <div class="consumable-header">
+              <div class="consumable-name">
+                <span
+                  class="consumable-icon"
+                  style="
+                    position: relative;
+                    overflow: hidden;
+                    background: linear-gradient(135deg, #fab1a0, #e17055);
+                  "
+                  ><img loading="lazy" decoding="async"
+                    src="../images/shukikahitsu/rensa.jpeg"
+                    alt="連鎖叙事"
+                    onerror="this.remove()"
+                    onload="
+                      if (this.nextElementSibling)
+                        this.nextElementSibling.style.display = 'none';
+                    "
+                    style="
+                      width: 100%;
+                      height: 100%;
+                      object-fit: cover;
+                      border-radius: 50%;
+                      position: absolute;
+                      inset: 0;
+                    "
+                  /><span style="position: relative">💥</span></span
+                >連鎖叙事<span class="new-badge">NEW</span>
+              </div>
+            </div>
+            <div class="effect-description">
+              攻撃を当てると<strong>異象を吹き飛ばせる</strong>。異象が<strong>障害物に衝突すると消滅して詞章をドロップ</strong>、別の異象に当たればそいつも連鎖的に吹き飛ぶ。壁際に向けて殴るのがコツ。<br><span style="font-size:0.9em;color:#636e72;">対象：燐光症／災いの女</span>
+            </div>
+          </div>
+          <div class="consumable-card" style="border-left-color: #636e72">
+            <div class="consumable-header">
+              <div class="consumable-name">
+                <span
+                  class="consumable-icon"
+                  style="
+                    position: relative;
+                    overflow: hidden;
+                    background: linear-gradient(135deg, #b2bec3, #636e72);
+                  "
+                  ><img loading="lazy" decoding="async"
+                    src="../images/shukikahitsu/koushin.jpeg"
+                    alt="行進叙事"
+                    onerror="this.remove()"
+                    onload="
+                      if (this.nextElementSibling)
+                        this.nextElementSibling.style.display = 'none';
+                    "
+                    style="
+                      width: 100%;
+                      height: 100%;
+                      object-fit: cover;
+                      border-radius: 50%;
+                      position: absolute;
+                      inset: 0;
+                    "
+                  /><span style="position: relative">👣</span></span
+                >行進叙事<span class="new-badge">NEW</span>
+              </div>
+            </div>
+            <div class="effect-description">
+              異象を倒すと<strong>小型の残影が出現し、最寄りのチェストに向かって列を作る</strong>。探索者がそのチェストを開けると残影は消える。残影の列を追えばチェストの場所が分かる。<br><span style="font-size:0.9em;color:#636e72;">対象：燐光症／災いの女</span>
+            </div>
+          </div>
+          <div class="consumable-card" style="border-left-color: #fdcb6e">
+            <div class="consumable-header">
+              <div class="consumable-name">
+                <span
+                  class="consumable-icon"
+                  style="
+                    position: relative;
+                    overflow: hidden;
+                    background: linear-gradient(135deg, #ffeaa7, #e1a32a);
+                  "
+                  ><img loading="lazy" decoding="async"
+                    src="../images/shukikahitsu/guuzen.jpeg"
+                    alt="偶然叙事"
+                    onerror="this.remove()"
+                    onload="
+                      if (this.nextElementSibling)
+                        this.nextElementSibling.style.display = 'none';
+                    "
+                    style="
+                      width: 100%;
+                      height: 100%;
+                      object-fit: cover;
+                      border-radius: 50%;
+                      position: absolute;
+                      inset: 0;
+                    "
+                  /><span style="position: relative">🏺</span></span
+                >偶然叙事<span class="new-badge">NEW</span>
+              </div>
+            </div>
+            <div class="effect-description">
+              <strong>鍵がかかったSSRチェスト以下の容器が「壺」に置き換わる</strong>。壺を壊すとドロップする<strong>詞章の品質が上がる</strong>が、一定確率で異象が出現する。<br><span style="font-size:0.9em;color:#636e72;">対象：燐光症</span>
             </div>
           </div>
           <div class="consumable-card" style="border-left-color: #c8a84a">
@@ -1467,7 +1580,7 @@
           "
         />
         <p class="lead-text">
-          ついに<strong>ハンターモードが実装</strong>。ハンター側で物語に潜り、配役サバイバー（身代わり人格）と詞章を奪い合う新モードです。職業選択は不要で、キャラのスキルを装備して戦います。現在の難易度は<strong>普通・困難</strong>、ソロと2人チームに対応。
+          ついに<strong>ハンターモードが実装</strong>。ハンター側で物語に潜り、配役サバイバー（身代わり人格）と詞章を奪い合う新モードです。職業選択は不要で、キャラのスキルを装備して戦います。現在の難易度は<strong>普通・困難</strong>、ソロと2人チームに対応。<strong>12/3から【燐光症】の普通・困難・悪夢でもハンターモードが開放</strong>され、各キャラの視点表現も最適化されました。
         </p>
 
         <h3 style="margin-top: 1.5rem; color: #2c3e50">基礎ルール</h3>
@@ -2976,7 +3089,7 @@
             <td class="item-name">ランタン</td>
             <td>4000</td>
             <td>
-              手前の狭い範囲を照らす明かり。アイテム欄に入れておけばいつでも点けられる。<strong>光が味方にも届く</strong>のが虚言の眼には無い長所。序盤や墨痕が足りないうちの視界確保にどうぞ。
+              手前の狭い範囲を照らす明かり。アイテム欄に入れておけばいつでも点けられる。<strong>12/3から耐久値の消耗が減り、持続時間が240秒→360秒に延長</strong>。<strong>光が味方にも届く</strong>のが虚言の眼には無い長所。序盤や墨痕が足りないうちの視界確保にどうぞ。
             </td>
           </tr>
           <tr>
@@ -3518,7 +3631,24 @@
         </p>
         <details open style="background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px;">
           <summary style="cursor: pointer; font-weight: 700; color: #2c3e50">
-            🛠️ 燐光症 調整・初心者改善（11/26）<span class="new-badge">NEW</span>
+            🛠️ 叙事手法追加・燐光症ハンターモード開放（12/3）<span class="new-badge">NEW</span>
+          </summary>
+          <ul style="margin: 12px 0 0; padding-left: 20px; line-height: 1.9">
+            <li><strong>【燐光症】に叙事手法を追加</strong>：連鎖叙事・行進叙事・独白叙事・偶然叙事・充溢叙事（詳細は上の叙事手法セクション参照）。</li>
+            <li><strong>【災いの女】に叙事手法を追加</strong>：連鎖叙事・行進叙事。<strong>充溢叙事を最適化</strong>（生命値低下・攻撃力上昇、精巧な棚が普通+1／困難・悪夢+2）。</li>
+            <li>一部の叙事手法はまだ全ての難易度で開放されていません。</li>
+            <li><strong>【燐光症】の普通・困難・悪夢でハンターモードが開放</strong>。ハンターモードの各キャラの視点表現を最適化。</li>
+            <li><strong>ランタン</strong>：耐久値の消耗が減少し、<strong>持続時間が240秒→360秒に延長</strong>。</li>
+            <li><strong>【薬石粉砕台】</strong>の配置ルールを最適化。<strong>同じ部屋には最大1つしか出現しなくなった</strong>。</li>
+            <li><strong>機械パーツ</strong>：有効化されていない【トロッコ隠し通路】を操作したとき、必要数のパーツを持っていなければ提出できなくなった（無駄な提出を防止）。</li>
+            <li><strong>機械パーツ</strong>の配置ルールを最適化し、1回の探索で配置数が極端に少なくなることがなくなった。パーツのアイコンが位置のカスタマイズに対応。</li>
+            <li><strong>デイリータスクボーナス</strong>に【孤光-燐光】×5を追加。</li>
+          </ul>
+        </details>
+
+        <details style="background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px;">
+          <summary style="cursor: pointer; font-weight: 700; color: #2c3e50">
+            🛠️ 燐光症 調整・初心者改善（11/26）
           </summary>
           <ul style="margin: 12px 0 0; padding-left: 20px; line-height: 1.9">
             <li><strong>【燐光症】の困難・悪夢にランダムレイアウトを追加</strong>。鉱石の製錬の原鉱投入手順、予言の黒板の操作性（一度に拭き取れる範囲を拡大）も改善。</li>

@@ -53,6 +53,12 @@
         tag: "更新情報",
       },
       {
+        title: "手記の加筆：新叙事手法3種・燐光症ハンターモード開放（12/3）を追加",
+        url: "/honntai/shukikahitsu/shukikahitsu.html",
+        date: "2026-12-03",
+        tag: "モード攻略",
+      },
+      {
         title: "第五カレンダー：12/3アップデートとIJL最終週の対戦カードを追加",
         url: "/honntai/karenda/karenda.html",
         date: "2026-12-03",
@@ -63,6 +69,12 @@
         url: "/honntai/zadankai/2026-11.html",
         date: "2026-12-02",
         tag: "座談会",
+      },
+      {
+        title: "新サバイバー「編集者」ロイ・カフィ攻略を追加",
+        url: "/honntai/sabaiba/hennsyuusya/hennsyuusya.html",
+        date: "2026-11-30",
+        tag: "キャラ攻略",
       },
       {
         title: "最新アップデート情報（11/26）",
