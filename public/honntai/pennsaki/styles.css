@@ -765,3 +765,50 @@ a {
   .update-table td:first-child { min-width: 6em; }
   .tips-box li strong { font-size: 1em; }
 }
+
+/* ===== 2026-12-03 アプデ：ランキング・徽章 ===== */
+.rank-compare td:first-child { min-width: 6em; }
+.rank-compare td { vertical-align: top; }
+
+.badge-dist {
+  background: #fafafa;
+  border: 1px solid var(--pen-line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 10px 0 16px;
+}
+.badge-dist-name {
+  margin: 0 0 6px;
+  font-weight: bold;
+  font-size: 0.9em;
+  color: #444;
+}
+.badge-dist-name ~ .badge-dist-name { margin-top: 14px; }
+.badge-bar {
+  display: flex;
+  gap: 3px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.badge-seg {
+  min-width: 3.4em;
+  padding: 7px 4px;
+  text-align: center;
+  font-size: 0.78em;
+  font-weight: bold;
+  white-space: nowrap;
+  color: #fff;
+}
+.badge-seg--s { background: linear-gradient(135deg, #f5c542, #d4a100); }
+.badge-seg--a { background: linear-gradient(135deg, #b48ef0, #7b2cbf); }
+.badge-seg--b { background: linear-gradient(135deg, #6cb8f5, #1c7ed6); }
+.badge-seg--c { background: linear-gradient(135deg, #a8b3bd, #6c7a86); }
+
+@media (max-width: 768px) {
+  .rank-compare { font-size: 0.8em; }
+  .rank-compare th, .rank-compare td { padding: 7px 8px; }
+  .rank-compare td:first-child { min-width: 4.8em; }
+  .badge-seg { font-size: 0.7em; min-width: 3em; padding: 6px 2px; }
+}
+.mode-guide h3 { font-size: 1.15em; line-height: 1.4; }
+.tips-box li strong { font-size: 1em; }
