@@ -1,61 +1,62 @@
 /* ===== 飛ぶ椅子（隠しギミック） =====
-   置き方: <div data-isu></div>（CSS は style/isu.css）
-   訪問者をつまんで椅子に乗せる（または椅子をタップ）と、縛られて打ち上がる。
-   打ち上げに成功すると #koro-secret（隠しゲーム「荘園ころころ」の入口）が出てくる。
-   一度出したら localStorage に覚えて、次からは最初から表示する。
-   椅子は第五録オリジナルのデザイン（ゲーム内の椅子の絵は使っていない） */
+   置き方: フッターの上に <div data-isu></div>（CSS は style/isu.css）
+   左端に訪問者、右端に椅子。訪問者はつまんでページ内のどこへでも動かせる。
+   椅子に乗せる（または椅子をタップ）と縛られて打ち上がり、画面が暗くなって
+   隠しゲーム「荘園ころころ」(GOAL) へ移動する。 */
 (function () {
   "use strict";
 
-  var UNLOCK_KEY = "daigoroku-korokoro";
-  var COUNT_KEY = "daigoroku-isu-count";
+  var GOAL = "/honntai/asobi/korokoro.html";
 
-  function store(k, v) {
-    try {
-      if (v === undefined) return localStorage.getItem(k);
-      localStorage.setItem(k, v);
-    } catch (e) {
-      return null;
-    }
-  }
-
+  /* 椅子：木の枠に赤いクッション、両わきにロケット花火 */
   var CHAIR =
-    '<svg viewBox="0 0 60 100" aria-hidden="true">' +
-    '<ellipse class="shadow" cx="30" cy="97.5" rx="20" ry="2.2" fill="#1e1b4b" opacity=".12"/>' +
-    '<g class="flame"><path d="M23 92q7 26 14 0z" fill="#f59e0b"/><path d="M26 92q4 15 8 0z" fill="#fff7d6"/></g>' +
-    '<rect x="13" y="10" width="5" height="44" rx="2" fill="#7a4a22"/><rect x="42" y="10" width="5" height="44" rx="2" fill="#7a4a22"/>' +
-    '<rect x="11" y="6" width="38" height="7" rx="3.5" fill="#94592c"/><rect x="18" y="22" width="24" height="4" rx="2" fill="#94592c"/>' +
-    '<rect x="12" y="30" width="7" height="2.4" fill="#6b7280"/><rect x="41" y="30" width="7" height="2.4" fill="#6b7280"/>' +
-    '<circle cx="30" cy="9.5" r="1.6" fill="#fbbf24"/>' +
+    '<svg viewBox="0 0 64 100" aria-hidden="true">' +
+    '<ellipse class="shadow" cx="32" cy="97.5" rx="24" ry="2.4" fill="#1e1b4b" opacity=".14"/>' +
+    /* 炎（打ち上げ時） */
+    '<g class="flame"><path d="M3 86q4.5 20 9 0z" fill="#f59e0b"/><path d="M5 86q2.5 11 5 0z" fill="#fff7d6"/>' +
+    '<path d="M52 86q4.5 20 9 0z" fill="#f59e0b"/><path d="M54 86q2.5 11 5 0z" fill="#fff7d6"/></g>' +
+    /* ロケット（左右） */
+    '<g class="rocket"><path d="M2.5 50L7.5 38 12.5 50z" fill="#c0273d"/><rect x="2.5" y="50" width="10" height="34" rx="2" fill="#c0273d"/>' +
+    '<rect x="2.5" y="58" width="10" height="3.4" fill="#4c4f9e"/><rect x="2.5" y="68" width="10" height="3.4" fill="#4c4f9e"/>' +
+    '<rect x="4" y="51" width="2" height="31" rx="1" fill="#fff" opacity=".25"/><path d="M3.5 84h8l-1 3h-6z" fill="#374151"/></g>' +
+    '<g class="rocket"><path d="M51.5 50L56.5 38 61.5 50z" fill="#c0273d"/><rect x="51.5" y="50" width="10" height="34" rx="2" fill="#c0273d"/>' +
+    '<rect x="51.5" y="58" width="10" height="3.4" fill="#4c4f9e"/><rect x="51.5" y="68" width="10" height="3.4" fill="#4c4f9e"/>' +
+    '<rect x="53" y="51" width="2" height="31" rx="1" fill="#fff" opacity=".25"/><path d="M52.5 84h8l-1 3h-6z" fill="#374151"/></g>' +
+    /* 背もたれ */
+    '<path d="M15 56V12q0-6 6-7h22q6 1 6 7v44z" fill="#c98b4b" stroke="#8a5a2b" stroke-width="1"/>' +
+    '<rect x="19" y="10" width="26" height="22" rx="4" fill="#b3263a"/>' +
+    '<rect x="19" y="34" width="26" height="18" rx="4" fill="#b3263a"/>' +
+    '<path d="M19 17l13 8 13-8M19 25l13-8 13 8M19 41l13 6 13-6" fill="none" stroke="#8f1d2e" stroke-width=".7"/>' +
+    '<g fill="#e8a0aa"><circle cx="32" cy="21" r=".9"/><circle cx="25" cy="17" r=".8"/><circle cx="39" cy="17" r=".8"/><circle cx="32" cy="43.5" r=".9"/></g>' +
+    /* 座った訪問者 */
     '<g class="seated">' +
-    '<path d="M21 32c-.4 7-1.2 12-2.2 19h22.4c-1-7-1.8-12-2.2-19z" fill="#312e81"/>' +
-    '<circle cx="30" cy="25" r="9" fill="#312e81"/>' +
-    '<path class="ahoge" d="M29 16.1c1.4-1.7 3.9-2.2 5.8-1.3-1.7.2-3.1 1.1-3.9 2.4z" fill="#312e81"/>' +
-    '<ellipse cx="30.4" cy="26.6" rx="5.6" ry="4.9" fill="#fdecd8"/>' +
-    '<g class="calm"><ellipse cx="28.3" cy="26.2" rx="1" ry="1.3" fill="#1e1b4b"/><ellipse cx="32.5" cy="26.2" rx="1" ry="1.3" fill="#1e1b4b"/>' +
-    '<circle cx="28.6" cy="25.7" r=".3" fill="#fff"/><circle cx="32.8" cy="25.7" r=".3" fill="#fff"/>' +
-    '<path d="M25.5 21.5l1.6.8M35.3 21.5l-1.6.8" stroke="#1e1b4b" stroke-width=".7" stroke-linecap="round"/></g>' +
+    '<path d="M23 33c-.4 7-1.2 12-2.2 19h22.4c-1-7-1.8-12-2.2-19z" fill="#312e81"/>' +
+    '<circle cx="32" cy="26" r="9" fill="#312e81"/>' +
+    '<path class="ahoge" d="M31 17.1c1.4-1.7 3.9-2.2 5.8-1.3-1.7.2-3.1 1.1-3.9 2.4z" fill="#312e81"/>' +
+    '<ellipse cx="32.4" cy="27.6" rx="5.6" ry="4.9" fill="#fdecd8"/>' +
+    '<g class="calm"><ellipse cx="30.3" cy="27.2" rx="1" ry="1.3" fill="#1e1b4b"/><ellipse cx="34.5" cy="27.2" rx="1" ry="1.3" fill="#1e1b4b"/>' +
+    '<circle cx="30.6" cy="26.7" r=".3" fill="#fff"/><circle cx="34.8" cy="26.7" r=".3" fill="#fff"/>' +
+    '<path d="M27.5 22.5l1.6.8M37.3 22.5l-1.6.8" stroke="#1e1b4b" stroke-width=".7" stroke-linecap="round"/></g>' +
     '<g class="panic" fill="none" stroke="#1e1b4b" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round">' +
-    '<path d="M27.2 25.2l1.6 1-1.6 1M33.6 25.2l-1.6 1 1.6 1"/><path d="M36.2 22.5q1 1.6 0 2.6" stroke="#93c5fd" stroke-width="1"/></g>' +
-    '<path class="kick1" d="M26 57l-1 8" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>' +
-    '<path class="kick2" d="M34 57l1 8" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>' +
-    '<path d="M12 39h36M12 45h36" stroke="#b45309" stroke-width="1.8" stroke-linecap="round"/>' +
-    '<path d="M15 38l1.5 2M44 44l1.5 2" stroke="#7c2d12" stroke-width="1" stroke-linecap="round"/>' +
+    '<path d="M29.2 26.2l1.6 1-1.6 1M35.6 26.2l-1.6 1 1.6 1"/><path d="M38.2 23.5q1 1.6 0 2.6" stroke="#93c5fd" stroke-width="1"/></g>' +
+    '<path class="kick1" d="M28 60l-1 9" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<path class="kick2" d="M36 60l1 9" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>' +
+    /* ロープ */
+    '<path d="M14 39q18 4 36 0M14 45q18 -4 36 0M15 42q17 3 34 0" fill="none" stroke="#3b3566" stroke-width="2" stroke-linecap="round"/>' +
+    '<path d="M46 40q4 2 1 6" fill="none" stroke="#3b3566" stroke-width="1.6" stroke-linecap="round"/>' +
     "</g>" +
-    '<rect x="9" y="36" width="9" height="3.5" rx="1.7" fill="#94592c"/><rect x="42" y="36" width="9" height="3.5" rx="1.7" fill="#94592c"/>' +
-    '<rect x="9" y="51" width="42" height="6" rx="2.5" fill="#a5683a"/><rect x="9" y="56" width="42" height="2.4" fill="#4b5563"/>' +
-    '<path d="M21 77l-7 13h8zM39 77l7 13h-8z" fill="#b91c1c"/>' +
-    '<rect x="21" y="58" width="18" height="32" rx="5" fill="#9ca3af"/><rect x="21" y="64" width="18" height="4" fill="#b91c1c"/>' +
-    '<rect x="21" y="80" width="18" height="3" fill="#6b7280"/><rect x="23" y="59" width="3" height="30" rx="1.5" fill="#fff" opacity=".35"/>' +
-    '<path d="M24 90h12l-2 4h-8z" fill="#374151"/>' +
-    '<circle cx="30" cy="73" r="3.6" fill="#f9fafb" stroke="#374151" stroke-width="1"/>' +
-    '<path d="M30 73l2-2" stroke="#e11d48" stroke-width=".9" stroke-linecap="round"/>' +
+    /* ひじかけ・座面・脚 */
+    '<rect x="10" y="42" width="7" height="16" rx="3" fill="#c98b4b" stroke="#8a5a2b" stroke-width=".8"/>' +
+    '<rect x="47" y="42" width="7" height="16" rx="3" fill="#c98b4b" stroke="#8a5a2b" stroke-width=".8"/>' +
+    '<rect x="9" y="40" width="9" height="4" rx="2" fill="#b3263a"/><rect x="46" y="40" width="9" height="4" rx="2" fill="#b3263a"/>' +
+    '<rect x="11" y="55" width="42" height="9" rx="3.5" fill="#b3263a"/>' +
+    '<rect x="11" y="62" width="42" height="4" rx="1.5" fill="#c98b4b" stroke="#8a5a2b" stroke-width=".8"/>' +
+    '<path d="M14 66q-1 14 2 26M50 66q1 14-2 26" fill="none" stroke="#a86f38" stroke-width="3.6" stroke-linecap="round"/>' +
+    '<path d="M16 80h32" stroke="#a86f38" stroke-width="2"/>' +
     "</svg>";
 
   var VISITOR =
     '<svg viewBox="0 0 40 40" aria-hidden="true">' +
-    '<g class="canopy"><path d="M4 -6q16-16 32 0q-4-3-8 0q-4-3-8 0q-4-3-8 0q-4-3-8 0z" fill="#7c3aed"/>' +
-    '<path d="M12 -8q8-9 16 0" fill="none" stroke="#c4b5fd" stroke-width="1"/><path d="M5 -6L16 18M35 -6L25 18" stroke="#1e1b4b" stroke-width=".5"/></g>' +
     '<g class="p1"><path d="M18 31l-1.6 5M23 31l2 4.6" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/></g>' +
     '<g class="p2"><path d="M19 31l.6 5.2M22.5 31l-.8 5.2" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/></g>' +
     '<g class="held"><path d="M19.2 31v6.6M22.8 31v6.6" fill="none" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round"/></g>' +
@@ -87,120 +88,85 @@
     });
   }
 
-  function reveal(animate) {
-    var card = document.getElementById("koro-secret");
-    if (!card) return;
-    card.hidden = false;
-    if (animate) {
-      card.classList.remove("koro-invite--appear");
-      void card.offsetWidth;
-      card.classList.add("koro-invite--appear");
-    }
-  }
-
-  function mount(root) {
-    root.classList.add("isu-stage");
-    root.innerHTML =
-      '<div class="isu-floor"></div>' +
-      '<p class="isu-hint">訪問者をつまんで、椅子に座らせてみて…</p>' +
-      '<p class="isu-count">飛んだ回数 <b>0</b></p>' +
-      '<div class="isu-star"></div>' +
-      '<svg class="isu-kira" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z" fill="#fbbf24"/></svg>' +
-      '<div class="isu-gauge"><i></i></div>' +
-      '<div class="isu-bub"></div>' +
+  function mount(strip) {
+    strip.classList.add("isu-strip");
+    strip.innerHTML =
       '<div class="isu-chair" role="button" tabindex="0" aria-label="椅子。押すと訪問者が座りに行く">' + CHAIR + "</div>" +
-      '<div class="isu-hv" aria-label="荘園の訪問者。つまんで動かせる">' + VISITOR + "</div>";
+      '<div class="isu-gauge"><i></i></div><div class="isu-bub"></div>';
 
-    var st = root,
-      hv = root.querySelector(".isu-hv"),
-      hsvg = hv.querySelector("svg"),
-      isu = root.querySelector(".isu-chair"),
-      gauge = root.querySelector(".isu-gauge"),
-      bub = root.querySelector(".isu-bub"),
-      star = root.querySelector(".isu-star"),
-      kira = root.querySelector(".isu-kira"),
-      cntEl = root.querySelector(".isu-count b");
+    /* 訪問者はページ全体を動けるように body 直下に置く（座標はページ基準） */
+    var hv = document.createElement("div");
+    hv.className = "isu-hv";
+    hv.setAttribute("aria-label", "荘園の訪問者。つまんで動かせる");
+    hv.innerHTML = VISITOR;
+    document.body.appendChild(hv);
+
+    var hsvg = hv.querySelector("svg"),
+      isu = strip.querySelector(".isu-chair"),
+      gauge = strip.querySelector(".isu-gauge"),
+      bub = strip.querySelector(".isu-bub");
     var busy = false,
-      home = 0,
+      moved = false,
       drag = null,
       ang = 0,
-      raf = 0,
-      count = +store(COUNT_KEY) || 0;
-    cntEl.textContent = count;
+      raf = 0;
 
-    function place() {
-      home = Math.round(st.clientWidth * 0.14);
-      if (!busy && !drag) hv.style.left = home + "px";
+    function pageBox(el) {
+      var r = el.getBoundingClientRect();
+      return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height };
     }
-    function seatX() {
-      return isu.offsetLeft + isu.offsetWidth / 2 - hv.offsetWidth / 2;
+    function homePos() {
+      var s = pageBox(strip);
+      return { x: s.x + Math.max(8, s.w * 0.02), y: s.y + s.h - hv.offsetHeight - 6 };
+    }
+    function setPos(x, y) {
+      hv.style.left = x + "px";
+      hv.style.top = y + "px";
+    }
+    function place() {
+      if (busy || drag || moved) return;
+      var h = homePos();
+      setPos(h.x, h.y);
+    }
+    function seatPos() {
+      var c = pageBox(isu);
+      return { x: c.x + c.w / 2 - hv.offsetWidth / 2, y: c.y + c.h * 0.12 };
     }
     function near() {
       var a = hv.getBoundingClientRect(),
         b = isu.getBoundingClientRect(),
-        cx = a.left + a.width / 2;
-      return cx > b.left - 10 && cx < b.right + 10 && a.bottom > b.top + 10 && a.top < b.bottom - 30;
-    }
-    function pop(el, text) {
-      if (text) el.textContent = text;
-      el.classList.remove("on");
-      void el.offsetWidth;
-      el.classList.add("on");
+        cx = a.left + a.width / 2,
+        cy = a.top + a.height / 2;
+      return cx > b.left - 16 && cx < b.right + 16 && cy > b.top - 30 && cy < b.bottom;
     }
     function puffs(n, spread, dy, delay) {
-      var r = isu.getBoundingClientRect(),
-        s = st.getBoundingClientRect(),
-        x = r.left - s.left + r.width / 2,
-        y = s.bottom - r.bottom;
+      var c = pageBox(isu);
       for (var i = 0; i < n; i++) {
         var p = document.createElement("i");
         p.className = "isu-puff";
-        p.style.left = x - 13 + (Math.random() * 24 - 12) + "px";
-        p.style.bottom = y - 8 + "px";
+        p.style.left = c.x + (i % 2 ? c.w * 0.9 : c.w * 0.1) - 12 + (Math.random() * 16 - 8) + "px";
+        p.style.top = c.y + c.h * 0.86 + "px";
         p.style.setProperty("--dx", Math.random() * spread - spread / 2 + "px");
         p.style.setProperty("--dy", dy + Math.random() * 20 + "px");
         p.style.animationDelay = i * delay + "ms";
-        st.appendChild(p);
+        document.body.appendChild(p);
         setTimeout(p.remove.bind(p), 1400 + i * delay);
       }
     }
-    function sky(ms) {
-      var end = Date.now() + ms;
-      (function tick() {
-        if (Date.now() > end) return;
-        var c = document.createElement("i");
-        c.className = Math.random() < 0.35 ? "isu-cloud" : "isu-line";
-        c.style.left = Math.random() * 95 + "%";
-        if (c.className === "isu-cloud") {
-          c.style.animationDuration = 0.7 + Math.random() * 0.5 + "s";
-          c.style.scale = String(0.6 + Math.random() * 0.7);
-        }
-        st.appendChild(c);
-        setTimeout(c.remove.bind(c), 1400);
-        setTimeout(tick, 90);
-      })();
-    }
 
-    function walkTo() {
+    function goTo() {
       busy = true;
-      var from = hv.offsetLeft,
-        to = seatX(),
-        t = Math.max(0.4, Math.abs(to - from) / 260);
-      hv.classList.add("walk");
-      hsvg.style.transform = to < from ? "scaleX(-1)" : "";
-      hv.style.transitionDuration = t + "s";
-      hv.style.left = to + "px";
-      wait(t * 1000).then(function () {
-        hv.classList.remove("walk");
-        hv.style.transitionDuration = "";
-        hsvg.style.transform = "";
+      var s = seatPos();
+      hv.classList.add("hop");
+      setPos(s.x, s.y);
+      wait(700).then(function () {
+        hv.classList.remove("hop");
         tie();
       });
     }
 
     function tie() {
       busy = true;
-      var H, up, trail;
       hv.classList.add("gone");
       isu.classList.add("tied", "s1");
       bub.textContent = "え、ちょっと待って…";
@@ -216,75 +182,35 @@
           bub.classList.remove("on");
           gauge.classList.remove("on");
           isu.classList.remove("s2");
-          H = st.clientHeight;
-          up = Math.max(30, H * 0.72 - isu.offsetHeight);
-          isu.classList.add("lit", "lift");
-          puffs(10, 140, -10, 30);
-          isu.style.transform = "translateY(" + -up + "px)";
-          pop(star, "ぴゅーん！");
-          return wait(500);
+          isu.classList.add("lit");
+          puffs(12, 140, -10, 25);
+          /* 画面の上の外まで飛んでいく */
+          var top = isu.getBoundingClientRect().top;
+          isu.classList.add("fly");
+          isu.style.transform = "translateY(" + -(top + isu.offsetHeight + 120) + "px)";
+          var trail = setInterval(function () {
+            puffs(2, 30, 60, 0);
+          }, 120);
+          return wait(1700).then(function () {
+            clearInterval(trail);
+          });
         })
         .then(function () {
-          st.classList.add("flying");
-          isu.classList.remove("lift");
-          isu.classList.add("cruise");
-          sky(2400);
-          trail = setInterval(function () {
-            puffs(2, 30, -160, 0);
-          }, 160);
-          return wait(2400);
+          /* 暗転して隠しゲームへ */
+          var fade = document.createElement("div");
+          fade.className = "isu-fade";
+          fade.innerHTML = "<p>…荘園の外へ飛ばされた</p>";
+          document.body.appendChild(fade);
+          void fade.offsetWidth;
+          fade.classList.add("on");
+          return wait(1900);
         })
         .then(function () {
-          clearInterval(trail);
-          isu.classList.remove("cruise");
-          isu.classList.add("away");
-          isu.style.transform = "translateY(" + (-up - H * 0.7) + "px) scale(.15)";
-          return wait(800);
-        })
-        .then(function () {
-          var r = isu.getBoundingClientRect(),
-            s = st.getBoundingClientRect();
-          kira.style.left = r.left - s.left + r.width / 2 - 11 + "px";
-          kira.style.top = "6%";
-          pop(kira);
-          pop(star, "キラーン");
-          count++;
-          cntEl.textContent = count;
-          store(COUNT_KEY, count);
-          return wait(900);
-        })
-        .then(function () {
-          isu.classList.remove("away", "lit", "tied");
-          isu.classList.add("hide");
-          isu.style.transform = "";
-          st.classList.remove("flying");
-          /* 隠しゲームの入口が出てくる */
-          var first = store(UNLOCK_KEY) !== "1";
-          store(UNLOCK_KEY, "1");
-          reveal(true);
-          if (first) pop(star, "…なにか落ちてきた？");
-          return wait(500);
-        })
-        .then(function () {
-          hv.style.left = home + "px";
-          hv.style.bottom = "";
-          hv.classList.remove("gone");
-          hv.classList.add("para");
-          return wait(2650);
-        })
-        .then(function () {
-          hv.classList.remove("para");
-          isu.classList.add("back");
-          isu.classList.remove("hide");
-          return wait(650);
-        })
-        .then(function () {
-          isu.classList.remove("back");
-          busy = false;
+          location.href = GOAL;
         });
     }
 
-    /* つまむ（猫の首ねっこ方式）：フードの先をつまんで、体はぶら下がって揺れる */
+    /* つまむ（猫の首ねっこ方式） */
     function swing() {
       if (!drag) return;
       drag.v *= 0.86;
@@ -294,20 +220,18 @@
       raf = requestAnimationFrame(swing);
     }
     function moveTo(e) {
-      var r = st.getBoundingClientRect(),
-        w = hv.offsetWidth;
-      var x = Math.min(Math.max(e.clientX - r.left - w / 2, -w * 0.3), r.width - w * 0.7);
-      var top = Math.min(Math.max(e.clientY - r.top - 2, -4), r.height * 0.82 - w);
+      var w = hv.offsetWidth;
+      var x = Math.min(Math.max(e.pageX - w / 2, scrollX), scrollX + document.documentElement.clientWidth - w);
       if (drag.lx !== null) drag.v += e.clientX - drag.lx;
       drag.lx = e.clientX;
-      hv.style.left = x + "px";
-      hv.style.bottom = r.height - top - w + "px";
+      setPos(x, e.pageY - 2);
     }
     hv.addEventListener("pointerdown", function (e) {
       if (busy) return;
       e.preventDefault();
       hv.setPointerCapture(e.pointerId);
       drag = { v: 0, lx: null };
+      moved = true;
       hv.classList.add("drag");
       moveTo(e);
       ang = 0;
@@ -323,18 +247,16 @@
       hv.classList.remove("drag");
       hsvg.style.transform = "";
       if (near()) {
-        hv.style.left = seatX() + "px";
-        hv.style.bottom = "";
+        var s = seatPos();
+        setPos(s.x, s.y);
         tie();
-      } else {
-        hv.style.bottom = "";
       }
     }
     hv.addEventListener("pointerup", release);
     hv.addEventListener("pointercancel", release);
 
     function start() {
-      if (!busy && !drag) walkTo();
+      if (!busy && !drag) goTo();
     }
     isu.addEventListener("click", start);
     isu.addEventListener("keydown", function (e) {
@@ -346,10 +268,15 @@
 
     place();
     window.addEventListener("resize", place);
+    window.addEventListener("load", place);
+    /* 上の画像や広告の読み込みで位置がずれるので、しばらく追いかける */
+    var follow = setInterval(place, 800);
+    setTimeout(function () {
+      clearInterval(follow);
+    }, 20000);
   }
 
   function init() {
-    if (store(UNLOCK_KEY) === "1") reveal(false);
     var els = document.querySelectorAll("[data-isu]");
     for (var i = 0; i < els.length; i++) mount(els[i]);
   }
