@@ -39,6 +39,44 @@ body.koro-page main {
   font-family: "M PLUS Rounded 1c", system-ui, sans-serif;
 }
 
+.koro {
+  position: relative;
+}
+
+.koro-back {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(167, 139, 250, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ede9fe;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  z-index: 2;
+}
+
+.koro-back:hover {
+  background: rgba(167, 139, 250, 0.2);
+}
+
+.koro-back:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .koro-back {
+    position: static;
+    margin-bottom: 8px;
+  }
+}
+
 .koro-head {
   text-align: center;
   margin-bottom: 14px;
