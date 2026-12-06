@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>荘園ころころ｜訪問者を作る落ち物合体ゲーム - IdentityV（第五人格）攻略【第五録】</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Shippori+Mincho:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="../images/icon/houmonsha-icon.png" type="image/png" />
+
+    <!-- SEO -->
+    <meta
+      name="description"
+      content="第五録オリジナルのミニゲーム「荘園ころころ」。ボタン・ろうそく・懐中時計・仮面・ランタンなど荘園の小物を落として合体させ、最後は第五録の看板キャラ「荘園の訪問者」を作ろう。スマホでもPCでも無料で遊べます。"
+    />
+    <!-- 隠しゲーム：トップの飛ぶ椅子を打ち上げた人だけが入口を見つけられる。検索に出さない -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="keywords" content="IdentityV,第五人格,ミニゲーム,落ち物ゲーム,合体ゲーム,荘園ころころ,第五録" />
+    <meta name="last-modified" content="2026-12-06" />
+    <link rel="canonical" href="https://daigoroku.com/honntai/asobi/korokoro.html" />
+
+    <!-- OGP -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="荘園ころころ｜訪問者を作る落ち物合体ゲーム【第五録】" />
+    <meta property="og:description" content="荘園の小物を落として合体。最後は訪問者になる、第五録オリジナルのミニゲーム。" />
+    <meta property="og:url" content="https://daigoroku.com/honntai/asobi/korokoro.html" />
+    <meta property="og:site_name" content="第五録" />
+    <meta property="og:image" content="https://daigoroku.com/honntai/images/icon/ogp.png" />
+    <meta property="article:modified_time" content="2026-12-06T00:00:00+09:00" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://daigoroku.com/honntai/images/icon/ogp.png" />
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ET1RB84XRR"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "G-ET1RB84XRR");
+    </script>
+  </head>
+  <body class="koro-page">
+    <!-- 隠しゲーム専用ページ：ヘッダー・サイドバー・フッター・コメント・広告は置かない -->
+    <main>
+    <!-- ゲーム本体（korokoro.js が動かす。広告はゲームの近くに置かない） -->
+    <section class="koro" aria-labelledby="koro-title">
+      <div class="koro-head">
+        <h1 id="koro-title">荘園ころころ</h1>
+        <p>同じ小物どうしがぶつかると合体。最後は訪問者になるで。</p>
+      </div>
+      <div class="koro-main">
+        <div class="koro-box">
+          <canvas id="cv" aria-label="ゲーム画面。左右に動かして、タップで小物を落とす"></canvas>
+          <div class="over" id="over">
+            <p class="over-title">箱がいっぱい…</p>
+            <p>スコア</p>
+            <b id="ovScore">0</b>
+            <p id="ovBest"></p>
+            <button class="koro-btn" id="retry" type="button">もう一回</button>
+            <a href="../zyouhou/zyouhou.html">ひと休みにキャラ攻略を見る →</a>
+          </div>
+        </div>
+        <div class="koro-side">
+          <div class="koro-card">
+            <p class="koro-label">スコア</p>
+            <div class="score" id="score">0</div>
+            <div class="best" id="best">ベスト 0</div>
+          </div>
+          <div class="koro-card">
+            <p class="koro-label">次の小物</p>
+            <div class="next"><img id="nextImg" alt="" /><span id="nextName"></span></div>
+          </div>
+          <div class="koro-card wide">
+            <p class="koro-label">進化表（小さい順）</p>
+            <ol class="order" id="order"></ol>
+            <p class="hint">
+              同じものが2つくっつくと、1つ下の段に進化。落ちてくるのは1〜5番だけ。光ってるのは今までで一番大きく作れたもの。
+            </p>
+          </div>
+          <div class="koro-card wide small">
+            左右に動かしてタップ（クリック）で落とす。赤い線より上に小物が2秒いると終わり。訪問者どうしが合体すると「脱出」でボーナス300点。<br />
+            <button class="koro-btn koro-btn--small" id="reset" type="button">はじめから</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <script src="korokoro.js?v=2026120701"></script>
+  </body>
+</html>
