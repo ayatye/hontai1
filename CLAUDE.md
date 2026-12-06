@@ -30,7 +30,7 @@ public/
    ├─ hantazinnkaku/ sabazinnkaku/ purozinnkaku/    人格解説
    ├─ gekiatuhannta/ gekisaba/ chat/                特集・チャット
    ├─ idv-program-slider/                           情報発表番組の記事
-   ├─ asobi/korokoro.html + korokoro.js + style.css   ミニゲーム「荘園ころころ」(落ち物合体。物理は cdnjs の Matter.js 0.19.0。小物の形・大きさ・点数は korokoro.js 冒頭の ITEMS)
+   ├─ asobi/korokoro.html + korokoro.js + style.css   **隠し**ミニゲーム「荘園ころころ」(トップの飛ぶ椅子を打ち上げると入口 `#koro-secret` が出る。`noindex`・サイドバー/sitemap には載せない。落ち物合体。物理は cdnjs の Matter.js 0.19.0。小物の形・大きさ・点数は korokoro.js 冒頭の ITEMS)
    └─ zyouhou/                                    キャラ一覧(旧 情報/。contact/ はお問い合わせ)
 ```
 
@@ -106,6 +106,7 @@ HTML は 3 種類の深さに分かれ、共有 CSS/JS への相対パスが**�
 | `ngcomento.js` | コメントの NG ワード判定(`bannedWords`)と投稿前チェック `window.ngcomentoCheck` | 投稿処理自体は `comentoscript/minna.js` |
 | `script.js` | トップ用の特集タイル生成(`topics` `events` `tisikis` `masters`) | `isMobile` で画像を出し分け |
 | `siizun.js` | シーズン残りメーター(CSS は `style/siizun.css`)。データは冒頭の `SIIZUN_DATA` だけ。時刻はJST、終了日未発表の間は `yosou: true` | `[data-siizun]`(トップ)。読み込みは `siizun.js?v=日付` |
+| `isu.js` | 飛ぶ椅子(隠しギミック。CSS は `style/isu.css`)。訪問者をつまんで椅子に乗せると打ち上がり、隠しゲームの入口 `#koro-secret` を表示。解放状態は localStorage `daigoroku-korokoro` | `[data-isu]`(トップ)。読み込みは `isu.js?v=日付` |
 | `karenda.js` | 第五カレンダー(誕生日・イベント・コラボ・大会)。データは冒頭の `KARENDA_DATA` だけ | `[data-karenda="page"]`(karenda/karenda.html)/ `[data-karenda="mini"]`(トップ)。`firebase.json` で `no-cache`。読み込みは `karenda.js?v=日付` |
 
 コメント欄は全ページ共通で `comentoscript/minna.js` 1本(2026-10 に統合)。どのページでもサイト全体の新しいコメントを50件表示し、各コメントに「📍 ○○より」と書かれたページへのリンクを付ける。投稿時に `pagePath`(URLパス)と `pageTitle`(`<title>` の「 - 」より前)を保存する。旧コメント(`pageId` だけのもの)の表示名は `minna.js` の `OLD_PAGES`。自動削除はしない。投稿前チェック(NGワード・連投制限)は `script/ngcomento.js` の `window.ngcomentoCheck`。新規ページは深さに合わせて `…/comentoscript/minna.js` を読み込むだけでよい(Firebase の `apiKey` 等は Web 用で公開前提。保護は Firestore ルール側)。

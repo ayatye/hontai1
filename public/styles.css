@@ -1514,6 +1514,10 @@ h2 {
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
+.koro-invite[hidden] {
+  display: none;
+}
+
 .koro-invite:hover {
   transform: translateY(-2px);
   box-shadow: 0 0 0 2px #fbbf24 inset, 0 10px 24px rgba(30, 27, 75, 0.3);
