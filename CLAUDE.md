@@ -30,6 +30,7 @@ public/
    ├─ hantazinnkaku/ sabazinnkaku/ purozinnkaku/    人格解説
    ├─ gekiatuhannta/ gekisaba/ chat/                特集・チャット
    ├─ idv-program-slider/                           情報発表番組の記事
+   ├─ asobi/korokoro.html + korokoro.js + style.css   ミニゲーム「荘園ころころ」(落ち物合体。物理は cdnjs の Matter.js 0.19.0。小物の形・大きさ・点数は korokoro.js 冒頭の ITEMS)
    └─ zyouhou/                                    キャラ一覧(旧 情報/。contact/ はお問い合わせ)
 ```
 
@@ -119,6 +120,7 @@ AdSense の手動広告を、HTML に置いた**枠 `<div class="ad-slot" data-a
 ### 運用状況
 - 2026-10-30 に、広告枠が無かったページ(`index.html`、`chat`、`gekisaba`、`gekiatuhannta`、`情報`、`idv-program-slider/*`、`kopiki`、`kyarakosei`、`otogibanasi`、`pennsaki`、`purozinnkaku`、`rokka`、`shukikahitsu`、`sigati`、`sigatu`)にも手動枠を入れ、全記事ページが手動配置になった。**AdSense 自動広告は運営者が管理画面で OFF にする方針**(OFF にしたかはリポジトリからは分からない)。
 - 手動枠を増やしたり減らしたりする判断は運営者が行うので、勝手に枠を大量追加・削除しない。
+- `asobi/korokoro.html`(ミニゲーム)は誤クリック防止のため `kiji-sita` だけ。ゲーム画面の近くに枠を置かない。
 - **広告を入れないページ**: `puraibasi`(プライバシーポリシー)/ `uneizyouhou`(運営情報)/ `contact`(お問い合わせ)/ `sinndann`(荘園人格診断。世界観重視のダークデザイン)。`koukoku.css` / `koukoku.js` の読み込みも枠も入れない。
 - 2階層の記事ページで `side` 枠を `.side-column` で囲えないページ(サイドバーが flex の子で幅が崩れるもの)は、`.sidebar` の**内側の末尾**に置いている(`sabaran` / `hanran` と同じ方式)。
 - `index.html` は `h2-mae`(激熱キャラ特集の前)・`side`(`.side-column` 内、1210px 以下は非表示)・`kiji-sita` の3枠。

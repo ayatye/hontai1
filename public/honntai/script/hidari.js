@@ -37,11 +37,13 @@ const HIDARI_MENU = [
   { label: "用語集", link: "/honntai/yougo/yougo.html", match: "/yougo/" },
   { label: "第五人格クイズ", link: "/honntai/kuizu/kuizu.html", match: "/kuizu/", tag: "NEW" },
   { label: "荘園人格診断", link: "/honntai/sinndann/sindan.html", match: "/sinndann/", tag: "NEW" },
+  { label: "荘園ころころ", link: "/honntai/asobi/korokoro.html", match: "/asobi/", tag: "NEW" },
   { label: "チャット", link: "/honntai/chat/chat.html", match: "/chat/" },
 ];
 
 // ===== 最近の更新(新しい順。5件くらいがちょうどいい) =====
 const KOUSIN = [
+  { date: "2026-12-06", title: "ミニゲーム「荘園ころころ」を追加", link: "/honntai/asobi/korokoro.html" },
   { date: "2026-12-03", title: "最新情報：12/3アップデート", link: "/honntai/saisinn/saisinn.html" },
   { date: "2026-12-03", title: "手記の加筆：新叙事手法・燐光症ハンターモード", link: "/honntai/shukikahitsu/shukikahitsu.html" },
   { date: "2026-12-03", title: "第五カレンダー：12/3アプデ・IJL最終週", link: "/honntai/karenda/karenda.html" },

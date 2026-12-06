@@ -1,0 +1,139 @@
+/* 荘園ころころ（落ち物合体ゲーム）。物理は Matter.js（cdnjs）。
+   小物の大きさ・形・点数は ITEMS を編集する。数値は横幅420pxのときの大きさ */
+{
+/* ---------- 小物（形・当たり判定・絵。絵はすべてオリジナル） ----------
+   t: c=円 / r=角丸の四角 / v=多角形。数値は横幅420pxのときの大きさ */
+const ITEMS=[
+ {n:'ボタン',t:'c',r:15,p:1,a:'<circle r="14.5" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.5"/><circle r="10" fill="none" stroke="#c4b5fd" stroke-width="1.6"/><g fill="#2e1065"><circle cx="-3.6" cy="-3.6" r="1.9"/><circle cx="3.6" cy="-3.6" r="1.9"/><circle cx="-3.6" cy="3.6" r="1.9"/><circle cx="3.6" cy="3.6" r="1.9"/></g>'},
+ {n:'ろうそく',t:'r',w:20,h:44,ch:9,p:3,a:'<circle cy="-13" r="9" fill="#fbbf24" opacity=".25"/><rect x="-8.5" y="-6" width="17" height="27.5" rx="3" fill="#fffbeb" stroke="#d6a84f" stroke-width="1.5"/><path d="M-8.5 -1q3 3 4 0t4 4 4-3" fill="none" stroke="#e7d3a3" stroke-width="1.4"/><path d="M0 -6v-3" stroke="#57534e" stroke-width="1.6"/><path d="M0 -21.5c5 6 6 10 0 13.5-6-3.5-5-7.5 0-13.5z" fill="#f97316"/><path d="M0 -16c2 3 2 5 0 7-2-2-2-4 0-7z" fill="#fef3c7"/>'},
+ {n:'鍵',t:'r',w:58,h:26,ch:12,p:6,a:'<g stroke="#92400e" stroke-width="1.5"><circle cx="-17" r="11" fill="#f59e0b"/><rect x="-7" y="-3.8" width="35" height="7.6" rx="3" fill="#f59e0b"/><rect x="14" y="2.5" width="5" height="7.5" rx="1" fill="#f59e0b"/><rect x="21.5" y="2.5" width="5" height="10" rx="1" fill="#f59e0b"/></g><circle cx="-17" r="4.6" fill="#7c2d12"/><path d="M-22 -6q4-3 8 0" fill="none" stroke="#fde68a" stroke-width="1.4" stroke-linecap="round"/>'},
+ {n:'懐中時計',t:'c',r:33,p:10,a:'<rect x="-5" y="-33" width="10" height="7" rx="2" fill="#9ca3af"/><circle cy="3" r="29" fill="#e5e7eb" stroke="#6b7280" stroke-width="3"/><circle cy="3" r="23" fill="#fffdf6"/><g stroke="#1e1b4b" stroke-linecap="round"><path d="M0 3V-13" stroke-width="3.2"/><path d="M0 3l10 7" stroke-width="2.8"/></g><circle cy="3" r="2.8" fill="#e11d48"/><g fill="#1e1b4b"><circle cy="-16" r="1.6"/><circle cx="19" cy="3" r="1.6"/><circle cy="22" r="1.6"/><circle cx="-19" cy="3" r="1.6"/></g>'},
+ {n:'招待状',t:'r',w:84,h:58,ch:16,p:15,a:'<rect x="-41" y="-28" width="82" height="56" rx="13" fill="#fffdf6" stroke="#b45309" stroke-width="2"/><path d="M-41 -25L0 5 41 -25" fill="none" stroke="#b45309" stroke-width="2"/><path d="M-41 28L-12 0M41 28L12 0" stroke="#e7c9a0" stroke-width="1.6"/><circle cy="5" r="9" fill="#b91c1c"/><path d="M-4 5h8M0 1v8" stroke="#fecaca" stroke-width="1.8"/>'},
+ {n:'仮面',t:'v',w:112,h:72,ch:12,v:[[-56,-15],[-34,-31],[34,-31],[56,-15],[47,18],[20,35],[-20,35],[-47,18]],p:21,a:'<path d="M-56 -15L-34 -31H34L56 -15 47 18 20 35H-20L-47 18z" fill="#fffdf6" stroke="#4c1d95" stroke-width="3" stroke-linejoin="round"/><path d="M-36 -3q12-10 24 0-12 11-24 0zM12 -3q12-10 24 0-12 11-24 0z" fill="#1e1b4b"/><path d="M-20 -24q20-8 40 0" fill="none" stroke="#a78bfa" stroke-width="2.5" stroke-linecap="round"/><path d="M0 -26l3 3-3 3-3-3z" fill="#fbbf24"/><path d="M-8 20q8 6 16 0" fill="none" stroke="#c4b5fd" stroke-width="2" stroke-linecap="round"/>'},
+ {n:'オルゴール',t:'r',w:104,h:80,ch:22,p:28,a:'<path d="M-50 -12L-44 -38H44L50 -12z" fill="#94592c" stroke="#5b3a1e" stroke-width="2" stroke-linejoin="round"/><rect x="-50" y="-12" width="100" height="51" rx="16" fill="#7a4a22" stroke="#5b3a1e" stroke-width="2"/><rect x="-50" y="-2" width="100" height="5" fill="#fbbf24"/><circle cy="18" r="7" fill="#fbbf24"/><path d="M0 16v6" stroke="#5b3a1e" stroke-width="2.2" stroke-linecap="round"/><path d="M-22 -26q3-6 6 0M14 -30q3-6 6 0" fill="none" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round"/><path d="M-19 -26v-8M17 -30v-8" stroke="#fde68a" stroke-width="2"/>'},
+ {n:'ランタン',t:'v',w:92,h:130,ch:16,v:[[-26,-65],[26,-65],[46,-40],[46,45],[30,65],[-30,65],[-46,45],[-46,-40]],p:36,a:'<circle cy="4" r="56" fill="#fbbf24" opacity=".16"/><path d="M-13 -55q13-14 26 0" fill="none" stroke="#fde68a" stroke-width="4" stroke-linecap="round"/><path d="M-24 -56H24L42 -40H-42z" fill="#92400e"/><rect x="-42" y="-41" width="84" height="87" rx="11" fill="#f59e0b" stroke="#92400e" stroke-width="4"/><rect x="-27" y="-30" width="54" height="64" rx="9" fill="#fff7d6"/><path d="M0 -18c9 11 11 19 0 27-11-8-9-16 0-27z" fill="#fb923c"/><path d="M0 -6c4 5 4 9 0 12-4-3-4-7 0-12z" fill="#fff"/><path d="M-40 45H40L28 64H-28z" fill="#92400e"/>'},
+ {n:'古い地図',t:'r',w:150,h:104,ch:30,p:45,a:'<rect x="-62" y="-46" width="124" height="92" fill="#f5e6c8" stroke="#8b5a2b" stroke-width="2.5"/><rect x="-75" y="-52" width="17" height="104" rx="8.5" fill="#a0693a"/><rect x="58" y="-52" width="17" height="104" rx="8.5" fill="#a0693a"/><path d="M-44 26q16-28 32-10t30-22" fill="none" stroke="#8b5a2b" stroke-width="3" stroke-dasharray="5 5"/><path d="M14 -30l12 12M26 -30l-12 12" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/><path d="M-46 -18l10-10 10 10v12h-20z" fill="#5b3a1e"/><path d="M30 18l6 14M44 14l-4 18" stroke="#c9a878" stroke-width="2"/>'},
+ {n:'荘園の月',t:'c',r:86,p:55,a:'<circle r="85" fill="#fde68a"/><path d="M30 -78a85 85 0 0 1 0 156 70 70 0 0 0 0-156z" fill="#f59e0b" opacity=".25"/><g fill="#fcd34d"><circle cx="-38" cy="-30" r="12"/><circle cx="34" cy="40" r="9"/><circle cx="-20" cy="46" r="6"/></g><path d="M-30 4q8-8 16 0M14 4q8-8 16 0" fill="none" stroke="#7c5a1a" stroke-width="5" stroke-linecap="round"/><ellipse cx="-34" cy="22" rx="10" ry="5" fill="#fb7185" opacity=".35"/><ellipse cx="34" cy="22" rx="10" ry="5" fill="#fb7185" opacity=".35"/>'},
+ {n:'訪問者',t:'v',w:180,h:200,ch:22,v:[[0,-100],[48,-90],[70,-60],[72,-10],[90,100],[-90,100],[-72,-10],[-70,-60],[-48,-90]],p:66,a:'<path d="M-60 0C-68 45-80 78-90 100H90C80 78 68 45 60 0z" fill="#312e81"/><circle cy="-30" r="70" fill="#312e81"/><path d="M-4 -99c6-8 18-11 27-7-8 1-14 5-18 11z" fill="#312e81"/><ellipse cx="6" cy="-18" rx="45" ry="40" fill="#fdecd8"/><ellipse cx="-10" cy="-22" rx="6.5" ry="8" fill="#1e1b4b"/><ellipse cx="22" cy="-22" rx="6.5" ry="8" fill="#1e1b4b"/><circle cx="-8" cy="-25" r="2.2" fill="#fff"/><circle cx="24" cy="-25" r="2.2" fill="#fff"/><path d="M0 34l8 8-8 8-8-8z" fill="#fbbf24"/><circle cx="56" cy="68" r="18" fill="#fbbf24" opacity=".3"/><rect x="49" y="56" width="14" height="20" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/><rect x="54" y="61" width="4" height="9" rx="2" fill="#fff7d6"/>'}
+];
+for(const it of ITEMS){if(it.t==='c'){it.w=it.h=it.r*2}}
+const svg=it=>`<svg xmlns="http://www.w3.org/2000/svg" width="${it.w}" height="${it.h}" viewBox="${-it.w/2} ${-it.h/2} ${it.w} ${it.h}" overflow="visible">${it.a}</svg>`;
+const url=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
+const HERO=`<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40"><path d="M15.5 17.5c-.4 5.5-1.2 9.5-2.6 13.5h16.2c-1.4-4-2.2-8-2-13.5z" fill="#312e81"/><path d="M18 31v5M23 31v5" stroke="#0b0920" stroke-width="2.6" stroke-linecap="round"/><circle cx="21" cy="11.5" r="9" fill="#312e81"/><path d="M20 2.6c1.4-1.7 3.9-2.2 5.8-1.3-1.7.2-3.1 1.1-3.9 2.4z" fill="#312e81"/><ellipse cx="21" cy="13.2" rx="5.6" ry="4.9" fill="#fdecd8"/><ellipse cx="19" cy="12.6" rx=".95" ry="1.1" fill="#1e1b4b"/><ellipse cx="23" cy="12.6" rx=".95" ry="1.1" fill="#1e1b4b"/><circle cx="19.3" cy="12.2" r=".3" fill="#fff"/><circle cx="23.3" cy="12.2" r=".3" fill="#fff"/><path d="M19.6 19.4l1.4-1.4 1.4 1.4-1.4 1.4z" fill="#fbbf24"/><path d="M16 21l-2 8M26 21l2 8" stroke="#0b0920" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+const imgs=ITEMS.map(it=>{const i=new Image();i.src=url(svg(it));return i});
+const hero=new Image();hero.src=url(HERO);
+
+/* 進化表（小さい順） */
+const order=document.getElementById('order');
+order.innerHTML=ITEMS.map((it,i)=>`<li${i===ITEMS.length-1?' class="goal"':''}><span class="no">${i+1}</span><img src="${imgs[i].src}" alt=""><span>${it.n}${i===ITEMS.length-1?'（ゴール）':''}</span><span class="pt">+${it.p}</span></li>`).join('');
+
+/* ---------- ゲーム ---------- */
+const {Engine,Bodies,Composite,Events,Body,Vertices}=Matter;
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),
+ nextImg=document.getElementById('nextImg'),nextName=document.getElementById('nextName'),over=document.getElementById('over');
+let W,H,S,TOP,LINE,engine,items,cur,nxt,px,canDrop,score,best=0,fx,overT,running,maxLv=-1;
+try{best=+localStorage.getItem('korokoro-best')||0}catch(e){}
+
+function size(){
+ const w=cv.parentElement.clientWidth-20;W=Math.min(420,w);S=W/420;H=Math.round(W*1.42);
+ const dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';
+ ctx.setTransform(dpr,0,0,dpr,0,0);TOP=Math.round(118*S);LINE=TOP+Math.round(8*S);
+}
+const rnd=()=>Math.floor(Math.random()*5);
+function setNext(){nxt=rnd();nextImg.src=imgs[nxt].src;nextName.textContent=ITEMS[nxt].n}
+const HW=l=>ITEMS[l].w*S/2,HH=l=>ITEMS[l].h*S/2;
+function mark(l){if(l<=maxLv)return;maxLv=l;[...order.children].forEach((li,i)=>li.classList.toggle('here',i===maxLv))}
+
+function start(){
+ size();engine=Engine.create();engine.gravity.y=1.15;items=[];fx=[];score=0;overT=0;maxLv=-1;mark(0);
+ const o={isStatic:true,friction:.1,label:'wall'};
+ Composite.add(engine.world,[Bodies.rectangle(W/2,H+30,W*2,60,o),Bodies.rectangle(-30,H/2,60,H*3,o),Bodies.rectangle(W+30,H/2,60,H*3,o)]);
+ Events.on(engine,'collisionStart',merge);Events.on(engine,'collisionActive',merge);
+ cur=rnd();setNext();px=W/2;canDrop=true;
+ scoreEl.textContent=0;bestEl.textContent='ベスト '+best;over.classList.remove('on');running=true;
+}
+function add(l,x,y,vy=0){
+ const it=ITEMS[l],o={restitution:.15,friction:.08,frictionStatic:.15,frictionAir:.003,density:.0012,label:'item'};let b,off={x:0,y:0};
+ if(it.t==='c')b=Bodies.circle(x,y,it.r*S,o);
+ else if(it.t==='r')b=Bodies.rectangle(x,y,it.w*S,it.h*S,{...o,chamfer:{radius:it.ch*S}});
+ else{const vs=Vertices.chamfer(it.v.map(p=>({x:p[0]*S,y:p[1]*S})),it.ch*S,-1,2,14);const c=Vertices.centre(vs);off={x:-c.x,y:-c.y};b=Bodies.fromVertices(x,y,[vs],o)}
+ b.lv=l;b.off=off;b.born=performance.now();
+ Body.setAngle(b,(Math.random()-.5)*0.3);Body.setVelocity(b,{x:0,y:vy});
+ Composite.add(engine.world,b);items.push(b);mark(l);return b;
+}
+function drop(){
+ if(!running||!canDrop)return;canDrop=false;
+ const hw=HW(cur);add(cur,Math.min(Math.max(px,hw+2),W-hw-2),TOP-HH(cur)*0.2,2);
+ cur=nxt;setNext();setTimeout(()=>canDrop=true,520);
+}
+function burst(x,y,col){for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*3;fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:1,c:col,s:2+Math.random()*3*S})}}
+function popText(x,y,t,c){fx.push({x,y,txt:t,t:1.2,c})}
+function merge(e){
+ for(const p of e.pairs){
+  const a=p.bodyA,b=p.bodyB;
+  if(a.label!=='item'||b.label!=='item'||a.lv!==b.lv||a.gone||b.gone)continue;
+  a.gone=b.gone=true;
+  const x=(a.position.x+b.position.x)/2,y=(a.position.y+b.position.y)/2,l=a.lv;
+  Composite.remove(engine.world,a);Composite.remove(engine.world,b);
+  items=items.filter(i=>i!==a&&i!==b);
+  if(l===ITEMS.length-1){score+=300;burst(x,y,'#fbbf24');burst(x,y,'#fff');popText(x,y,'脱出！ +300','#fbbf24')}
+  else{const n=add(l+1,x,y);n.born-=1000;score+=ITEMS[l+1].p;burst(x,y,'#fde68a');popText(x,y-HH(l+1)*0.4,'+'+ITEMS[l+1].p,'#fff')}
+  scoreEl.textContent=score;
+ }
+}
+function end(){
+ running=false;if(score>best){best=score;try{localStorage.setItem('korokoro-best',best)}catch(e){}}
+ document.getElementById('ovScore').textContent=score;
+ document.getElementById('ovBest').textContent='ベスト '+best;bestEl.textContent='ベスト '+best;over.classList.add('on');
+}
+function bg(){
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#241d5c');g.addColorStop(1,'#15123a');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='rgba(167,139,250,.07)';
+ for(let y=TOP+20;y<H;y+=46)for(let x=(Math.round(y/46)%2)*23;x<W;x+=46){ctx.beginPath();ctx.moveTo(x,y-7);ctx.lineTo(x+6,y);ctx.lineTo(x,y+7);ctx.lineTo(x-6,y);ctx.fill()}
+ ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(0,0,W,TOP);
+ ctx.strokeStyle=overT>0?`rgba(239,68,68,${.5+.5*Math.sin(performance.now()/90)})`:'rgba(239,68,68,.55)';
+ ctx.setLineDash([8,7]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,LINE);ctx.lineTo(W,LINE);ctx.stroke();ctx.setLineDash([]);
+}
+function draw(l,x,y,ang,off,alpha=1){
+ const w=ITEMS[l].w*S,h=ITEMS[l].h*S;ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(ang);
+ ctx.drawImage(imgs[l],-w/2+off.x,-h/2+off.y,w,h);ctx.restore();
+}
+function frame(){
+ if(running){
+  Engine.update(engine,1000/60);
+  const now=performance.now();
+  const high=items.some(b=>now-b.born>1200&&b.bounds.min.y<LINE&&b.speed<1.2);
+  overT=high?overT+1/60:0;if(overT>2)end();
+ }
+ ctx.clearRect(0,0,W,H);bg();
+ if(running){
+  const hw=HW(cur),hh=HH(cur),x=Math.min(Math.max(px,hw+2),W-hw-2),y=TOP-hh*0.2;
+  ctx.strokeStyle='rgba(251,191,36,.25)';ctx.lineWidth=2;ctx.setLineDash([3,6]);
+  ctx.beginPath();ctx.moveTo(x,TOP);ctx.lineTo(x,H);ctx.stroke();ctx.setLineDash([]);
+  const hs=64*S;ctx.drawImage(hero,x-hs/2,Math.max(-hs*0.1,y-hh-hs*0.92),hs,hs);
+  draw(cur,x,y,0,{x:0,y:0},canDrop?1:.35);
+ }
+ for(const b of items)draw(b.lv,b.position.x,b.position.y,b.angle,{x:b.off.x*Math.cos(0),y:b.off.y});
+ fx=fx.filter(f=>f.t>0);
+ for(const f of fx){
+  if(f.txt){f.y-=.6;f.t-=.02;ctx.globalAlpha=Math.min(1,f.t);ctx.fillStyle=f.c;ctx.font=`800 ${Math.round(18*S+4)}px "M PLUS Rounded 1c",sans-serif`;ctx.textAlign='center';ctx.fillText(f.txt,f.x,f.y)}
+  else{f.x+=f.vx;f.y+=f.vy;f.vy+=.08;f.t-=.03;ctx.globalAlpha=Math.max(0,f.t);ctx.fillStyle=f.c;ctx.beginPath();ctx.arc(f.x,f.y,f.s,0,7);ctx.fill()}
+  ctx.globalAlpha=1;
+ }
+ requestAnimationFrame(frame);
+}
+function pos(e){const r=cv.getBoundingClientRect();px=(e.clientX-r.left)*(W/r.width)}
+cv.addEventListener('pointermove',pos);
+cv.addEventListener('pointerdown',pos);
+cv.addEventListener('pointerup',e=>{pos(e);drop()});
+addEventListener('keydown',e=>{if(!running)return;
+ if(e.key==='ArrowLeft')px-=14*S;else if(e.key==='ArrowRight')px+=14*S;else if(e.key===' '||e.key==='Enter'){e.preventDefault();drop()}});
+const restart=()=>{if(engine){Composite.clear(engine.world,false);Engine.clear(engine)}start()};
+document.getElementById('retry').addEventListener('click',restart);
+document.getElementById('reset').addEventListener('click',restart);
+
+if(typeof Matter==='undefined'){cv.replaceWith(Object.assign(document.createElement('p'),{textContent:'読み込みに失敗しました。ページを再読み込みしてください。'}))}
+else{start();requestAnimationFrame(frame)}
+}
