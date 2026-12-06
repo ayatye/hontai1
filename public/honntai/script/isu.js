@@ -1,6 +1,7 @@
 /* ===== 飛ぶ椅子（隠しギミック） =====
-   置き方: フッターの上に <div data-isu></div>（CSS は style/isu.css）
-   左端に訪問者、右端に椅子。訪問者はつまんでページ内のどこへでも動かせる。
+   置き方: <div data-isu data-isu-anchor="#comment-section"></div>（CSS は style/isu.css）
+   広い画面ではコメント欄の左に訪問者・右に椅子。狭い画面ではこの div がコメント欄の下の余白になり、その左右に置く。
+   訪問者はつまんでページ内のどこへでも動かせる（離すと少し落ちる）。
    椅子に乗せる（または椅子をタップ）と縛られて打ち上がり、画面が暗くなって
    隠しゲーム「荘園ころころ」(GOAL) へ移動する。 */
 (function () {
@@ -90,11 +91,17 @@
 
   function mount(strip) {
     strip.classList.add("isu-strip");
-    strip.innerHTML =
+    var anchor = document.querySelector(strip.getAttribute("data-isu-anchor") || "#comment-section");
+
+    /* 椅子・ゲージ・ふきだし・訪問者は body 直下（座標はページ基準）。
+       広い画面ではコメント欄の左右、狭い画面では strip（コメント欄の下の余白）に置く */
+    var layer = document.createElement("div");
+    layer.className = "isu-layer";
+    layer.innerHTML =
       '<div class="isu-chair" role="button" tabindex="0" aria-label="椅子。押すと訪問者が座りに行く">' + CHAIR + "</div>" +
       '<div class="isu-gauge"><i></i></div><div class="isu-bub"></div>';
+    document.body.appendChild(layer);
 
-    /* 訪問者はページ全体を動けるように body 直下に置く（座標はページ基準） */
     var hv = document.createElement("div");
     hv.className = "isu-hv";
     hv.setAttribute("aria-label", "荘園の訪問者。つまんで動かせる");
@@ -102,31 +109,50 @@
     document.body.appendChild(hv);
 
     var hsvg = hv.querySelector("svg"),
-      isu = strip.querySelector(".isu-chair"),
-      gauge = strip.querySelector(".isu-gauge"),
-      bub = strip.querySelector(".isu-bub");
+      isu = layer.querySelector(".isu-chair"),
+      gauge = layer.querySelector(".isu-gauge"),
+      bub = layer.querySelector(".isu-bub");
     var busy = false,
       moved = false,
       drag = null,
       ang = 0,
-      raf = 0;
+      raf = 0,
+      wide = true;
 
     function pageBox(el) {
       var r = el.getBoundingClientRect();
       return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height };
     }
-    function homePos() {
-      var s = pageBox(strip);
-      return { x: s.x + Math.max(8, s.w * 0.02), y: s.y + s.h - hv.offsetHeight - 6 };
+    function put(el, x, y) {
+      el.style.left = Math.round(x) + "px";
+      el.style.top = Math.round(y) + "px";
     }
-    function setPos(x, y) {
-      hv.style.left = x + "px";
-      hv.style.top = y + "px";
-    }
-    function place() {
-      if (busy || drag || moved) return;
-      var h = homePos();
-      setPos(h.x, h.y);
+    var home = { x: 0, y: 0 };
+    function layout() {
+      if (busy) return;
+      var docW = document.documentElement.clientWidth,
+        cw = isu.offsetWidth,
+        ch = isu.offsetHeight,
+        vw = hv.offsetWidth;
+      var a = anchor ? pageBox(anchor) : null;
+      wide = !!a && a.x >= vw + 28 && docW - (a.x + a.w) >= cw + 28;
+      strip.classList.toggle("isu-strip--narrow", !wide);
+      var cx, base;
+      if (wide) {
+        base = a.y + a.h; /* コメント欄の下端にそろえる */
+        cx = Math.min(a.x + a.w + 18, docW - cw - 8);
+        home = { x: Math.max(8, a.x - vw - 18), y: base - vw };
+      } else {
+        var s = pageBox(strip);
+        base = s.y + s.h - 4;
+        cx = s.x + s.w - cw - Math.max(8, s.w * 0.02);
+        home = { x: s.x + Math.max(8, s.w * 0.02), y: base - vw };
+      }
+      put(isu, cx, base - ch);
+      put(gauge, cx, base - ch - 16);
+      gauge.style.width = cw + "px";
+      put(bub, cx - 8, base - ch * 0.72);
+      if (!drag && !moved) put(hv, home.x, home.y);
     }
     function seatPos() {
       var c = pageBox(isu);
@@ -158,7 +184,7 @@
       busy = true;
       var s = seatPos();
       hv.classList.add("hop");
-      setPos(s.x, s.y);
+      put(hv, s.x, s.y);
       wait(700).then(function () {
         hv.classList.remove("hop");
         tie();
@@ -224,12 +250,13 @@
       var x = Math.min(Math.max(e.pageX - w / 2, scrollX), scrollX + document.documentElement.clientWidth - w);
       if (drag.lx !== null) drag.v += e.clientX - drag.lx;
       drag.lx = e.clientX;
-      setPos(x, e.pageY - 2);
+      put(hv, x, e.pageY - 2);
     }
     hv.addEventListener("pointerdown", function (e) {
       if (busy) return;
       e.preventDefault();
       hv.setPointerCapture(e.pointerId);
+      hv.classList.remove("fall", "land");
       drag = { v: 0, lx: null };
       moved = true;
       hv.classList.add("drag");
@@ -248,9 +275,22 @@
       hsvg.style.transform = "";
       if (near()) {
         var s = seatPos();
-        setPos(s.x, s.y);
+        put(hv, s.x, s.y);
         tie();
+        return;
       }
+      /* 手をはなすと少し落ちて、着地でぽよん */
+      var y = parseFloat(hv.style.top) || 0;
+      hv.classList.add("fall");
+      void hv.offsetWidth;
+      hv.style.top = y + 46 + "px";
+      wait(330).then(function () {
+        hv.classList.remove("fall");
+        hv.classList.add("land");
+        return wait(380);
+      }).then(function () {
+        hv.classList.remove("land");
+      });
     }
     hv.addEventListener("pointerup", release);
     hv.addEventListener("pointercancel", release);
@@ -266,14 +306,15 @@
       }
     });
 
-    place();
-    window.addEventListener("resize", place);
-    window.addEventListener("load", place);
-    /* 上の画像や広告の読み込みで位置がずれるので、しばらく追いかける */
-    var follow = setInterval(place, 800);
+    layout();
+    window.addEventListener("resize", layout);
+    window.addEventListener("load", layout);
+    if (window.ResizeObserver && anchor) new ResizeObserver(layout).observe(anchor);
+    /* 画像・広告・コメントの読み込みで位置がずれるので、しばらく追いかける */
+    var follow = setInterval(layout, 800);
     setTimeout(function () {
       clearInterval(follow);
-    }, 20000);
+    }, 30000);
   }
 
   function init() {

@@ -1,45 +1,27 @@
 /* ===== 荘園ころころ（asobi/korokoro.html） =====
-   ゲーム部分は夜の荘園の暗いパネル（.koro）。それ以外はサイト共通の白ベース */
+   隠しゲームの専用ページ。サイト共通のヘッダー・サイドバー・フッターは使わない */
 
-/* 基本レイアウト（クイズページと同じ） */
-body {
-  font-family: Arial, sans-serif;
-  line-height: 1.6;
-  background-color: #fdfdfd;
-  color: #333;
+/* ページ全体（ゲームだけの専用ページ） */
+html,
+body.koro-page {
   margin: 0;
-  padding: 0;
+  min-height: 100%;
+  background: #120f30;
 }
 
-.wrapper {
+body.koro-page {
+  background: radial-gradient(circle at 50% 0, #2a2163, #120f30 62%) no-repeat #120f30;
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
-  justify-content: space-between;
-  margin: 0 auto;
-  padding-left: 2cm;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-x: clip;
 }
 
-.konntent {
-  flex: 1;
-  min-width: 0;
-  padding: 0 10px;
-}
-
-@media (max-width: 1210px) {
-  .wrapper {
-    flex-direction: column;
-    padding-left: 1cm;
-    padding-right: 1cm;
-  }
-}
-
-@media (max-width: 768px) {
-  .wrapper {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-  .konntent {
-    padding: 0;
-  }
+body.koro-page main {
+  width: 100%;
+  max-width: 1000px;
 }
 
 .koro,
@@ -49,10 +31,10 @@ body {
 }
 
 .koro {
-  margin: 20px 0 10px;
-  padding: 22px 16px 26px;
-  border-radius: 18px;
-  background: radial-gradient(circle at 50% 0, #2a2163, #120f30 62%);
+  margin: 0;
+  padding: 24px 16px 32px;
+  min-height: 100vh;
+  min-height: 100dvh;
   color: #ede9fe;
   font-family: "M PLUS Rounded 1c", system-ui, sans-serif;
 }
@@ -297,21 +279,6 @@ body {
   line-height: 1.6;
 }
 
-/* 遊び方（白ベース） */
-.koro-howto {
-  margin: 26px 0 10px;
-  line-height: 1.8;
-  color: #1e1b4b;
-}
-
-.koro-howto h2 {
-  font-size: 22px;
-}
-
-.koro-howto ul {
-  padding-left: 1.3em;
-}
-
 @media (max-width: 900px) {
   .koro-main {
     grid-template-columns: minmax(0, 440px);
@@ -330,8 +297,7 @@ body {
 
 @media (max-width: 480px) {
   .koro {
-    padding: 18px 8px 22px;
-    border-radius: 14px;
+    padding: 16px 8px 24px;
   }
   .koro .order {
     grid-template-columns: 1fr;

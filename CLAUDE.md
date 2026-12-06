@@ -30,7 +30,7 @@ public/
    ├─ hantazinnkaku/ sabazinnkaku/ purozinnkaku/    人格解説
    ├─ gekiatuhannta/ gekisaba/ chat/                特集・チャット
    ├─ idv-program-slider/                           情報発表番組の記事
-   ├─ asobi/korokoro.html + korokoro.js + style.css   **隠し**ミニゲーム「荘園ころころ」(トップの飛ぶ椅子を打ち上げると暗転してこのページへ移動する。`noindex`・サイドバー/sitemap には載せない。落ち物合体。物理は cdnjs の Matter.js 0.19.0。小物の形・大きさ・点数は korokoro.js 冒頭の ITEMS)
+   ├─ asobi/korokoro.html + korokoro.js + style.css   **隠し**ミニゲーム「荘園ころころ」(トップの飛ぶ椅子を打ち上げると暗転してこのページへ移動する。`noindex`・サイドバー/sitemap には載せない。ヘッダー・サイドバー・フッター・コメント・広告なしのゲーム専用ページ。落ち物合体。物理は cdnjs の Matter.js 0.19.0。小物の形・大きさ・点数は korokoro.js 冒頭の ITEMS)
    └─ zyouhou/                                    キャラ一覧(旧 情報/。contact/ はお問い合わせ)
 ```
 
@@ -106,7 +106,7 @@ HTML は 3 種類の深さに分かれ、共有 CSS/JS への相対パスが**�
 | `ngcomento.js` | コメントの NG ワード判定(`bannedWords`)と投稿前チェック `window.ngcomentoCheck` | 投稿処理自体は `comentoscript/minna.js` |
 | `script.js` | トップ用の特集タイル生成(`topics` `events` `tisikis` `masters`) | `isMobile` で画像を出し分け |
 | `siizun.js` | シーズン残りメーター(CSS は `style/siizun.css`)。データは冒頭の `SIIZUN_DATA` だけ。時刻はJST、終了日未発表の間は `yosou: true` | `[data-siizun]`(トップ)。読み込みは `siizun.js?v=日付` |
-| `isu.js` | 飛ぶ椅子(隠しギミック。CSS は `style/isu.css`)。フッターの上の帯。左端の訪問者はページ内どこへでもつまんで動かせる(訪問者は body 直下に置く)。右端の椅子に乗せると打ち上がり、暗転して `asobi/korokoro.html` へ移動 | `[data-isu]`(トップの `</main>` の後)。読み込みは `isu.js?v=日付` |
+| `isu.js` | 飛ぶ椅子(隠しギミック。CSS は `style/isu.css`)。広い画面はコメント欄の左に訪問者・右に椅子、狭い画面はコメント欄の下の余白(`.isu-strip--narrow`)の左右。訪問者・椅子は body 直下にページ座標で置き、訪問者はつまんでどこへでも動かせる(離すと少し落ちる)。椅子に乗せると打ち上がり、暗転して `asobi/korokoro.html` へ移動 | `[data-isu data-isu-anchor="#comment-section"]`(トップのコメント欄の直後)。読み込みは `isu.js?v=日付` |
 | `karenda.js` | 第五カレンダー(誕生日・イベント・コラボ・大会)。データは冒頭の `KARENDA_DATA` だけ | `[data-karenda="page"]`(karenda/karenda.html)/ `[data-karenda="mini"]`(トップ)。`firebase.json` で `no-cache`。読み込みは `karenda.js?v=日付` |
 
 コメント欄は全ページ共通で `comentoscript/minna.js` 1本(2026-10 に統合)。どのページでもサイト全体の新しいコメントを50件表示し、各コメントに「📍 ○○より」と書かれたページへのリンクを付ける。投稿時に `pagePath`(URLパス)と `pageTitle`(`<title>` の「 - 」より前)を保存する。旧コメント(`pageId` だけのもの)の表示名は `minna.js` の `OLD_PAGES`。自動削除はしない。投稿前チェック(NGワード・連投制限)は `script/ngcomento.js` の `window.ngcomentoCheck`。新規ページは深さに合わせて `…/comentoscript/minna.js` を読み込むだけでよい(Firebase の `apiKey` 等は Web 用で公開前提。保護は Firestore ルール側)。
@@ -121,8 +121,7 @@ AdSense の手動広告を、HTML に置いた**枠 `<div class="ad-slot" data-a
 ### 運用状況
 - 2026-10-30 に、広告枠が無かったページ(`index.html`、`chat`、`gekisaba`、`gekiatuhannta`、`情報`、`idv-program-slider/*`、`kopiki`、`kyarakosei`、`otogibanasi`、`pennsaki`、`purozinnkaku`、`rokka`、`shukikahitsu`、`sigati`、`sigatu`)にも手動枠を入れ、全記事ページが手動配置になった。**AdSense 自動広告は運営者が管理画面で OFF にする方針**(OFF にしたかはリポジトリからは分からない)。
 - 手動枠を増やしたり減らしたりする判断は運営者が行うので、勝手に枠を大量追加・削除しない。
-- `asobi/korokoro.html`(ミニゲーム)は誤クリック防止のため `kiji-sita` だけ。ゲーム画面の近くに枠を置かない。
-- **広告を入れないページ**: `puraibasi`(プライバシーポリシー)/ `uneizyouhou`(運営情報)/ `contact`(お問い合わせ)/ `sinndann`(荘園人格診断。世界観重視のダークデザイン)。`koukoku.css` / `koukoku.js` の読み込みも枠も入れない。
+- **広告を入れないページ**: `asobi/korokoro`(隠しミニゲーム)/ `puraibasi`(プライバシーポリシー)/ `uneizyouhou`(運営情報)/ `contact`(お問い合わせ)/ `sinndann`(荘園人格診断。世界観重視のダークデザイン)。`koukoku.css` / `koukoku.js` の読み込みも枠も入れない。
 - 2階層の記事ページで `side` 枠を `.side-column` で囲えないページ(サイドバーが flex の子で幅が崩れるもの)は、`.sidebar` の**内側の末尾**に置いている(`sabaran` / `hanran` と同じ方式)。
 - `index.html` は `h2-mae`(激熱キャラ特集の前)・`side`(`.side-column` 内、1210px 以下は非表示)・`kiji-sita` の3枠。
 

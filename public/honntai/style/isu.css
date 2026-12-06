@@ -1,17 +1,23 @@
 /* ===== 飛ぶ椅子（隠しギミック。中身は script/isu.js が作る） =====
-   フッターのすぐ上の細い帯。左端に訪問者（ページ全体をつまんで動かせる）、右端に椅子 */
+   広い画面：コメント欄の左に訪問者・右に椅子（.isu-strip は高さ0）
+   狭い画面：.isu-strip--narrow がコメント欄の下の余白になり、その左右に置く */
 .isu-strip {
-  position: relative;
-  height: 150px;
-  margin: 10px 0 0;
-  pointer-events: none;
+  height: 0;
 }
 
-.isu-strip > * {
-  pointer-events: auto;
+.isu-strip--narrow {
+  height: 140px;
 }
 
-.isu-strip *,
+.isu-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+
+.isu-layer *,
 .isu-hv,
 .isu-hv * {
   box-sizing: border-box;
@@ -27,6 +33,7 @@
   cursor: grab;
   z-index: 900;
   touch-action: none;
+  -webkit-touch-callout: none;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -38,6 +45,21 @@
 
 .isu-hv.hop {
   transition: left 0.7s cubic-bezier(0.3, 0, 0.4, 1), top 0.7s cubic-bezier(0.2, -0.6, 0.6, 1);
+}
+
+.isu-hv.fall {
+  transition: top 0.32s cubic-bezier(0.5, 0, 1, 1);
+}
+
+.isu-hv.land svg {
+  animation: isu-land 0.38s ease-out;
+  transform-origin: 50% 100%;
+}
+
+@keyframes isu-land {
+  0% { transform: scale(1.12, 0.82); }
+  55% { transform: scale(0.95, 1.06); }
+  100% { transform: none; }
 }
 
 .isu-hv svg {
@@ -73,7 +95,7 @@
   50% { opacity: 1; }
 }
 
-.isu-hv:not(.hop):not(.drag) svg {
+.isu-hv:not(.hop):not(.drag):not(.land) svg {
   animation: isu-bob 2.4s ease-in-out infinite;
 }
 
@@ -97,8 +119,6 @@
 /* 椅子（右端） */
 .isu-chair {
   position: absolute;
-  right: 2%;
-  bottom: 4px;
   width: 86px;
   height: 134px;
   cursor: pointer;
@@ -217,10 +237,9 @@
 /* ゲージ・ふきだし */
 .isu-gauge {
   position: absolute;
-  right: 2%;
-  bottom: 146px;
   width: 86px;
   height: 10px;
+  z-index: 6;
   border-radius: 99px;
   background: rgba(30, 27, 75, 0.15);
   overflow: hidden;
@@ -247,8 +266,8 @@
 
 .isu-bub {
   position: absolute;
-  right: calc(2% + 92px);
-  bottom: 96px;
+  transform: translate(-100%, 6px);
+  z-index: 7;
   background: #fff;
   color: #1e1b4b;
   font-weight: 700;
@@ -257,7 +276,6 @@
   border-radius: 14px;
   box-shadow: 0 4px 12px rgba(30, 27, 75, 0.18);
   opacity: 0;
-  transform: translateY(6px);
   transition: 0.2s;
   white-space: nowrap;
   pointer-events: none;
@@ -265,7 +283,7 @@
 
 .isu-bub.on {
   opacity: 1;
-  transform: none;
+  transform: translate(-100%, 0);
 }
 
 .isu-puff {
@@ -318,19 +336,11 @@
 }
 
 @media (max-width: 600px) {
-  .isu-strip {
-    height: 130px;
+  .isu-strip--narrow {
+    height: 124px;
   }
   .isu-chair {
     width: 72px;
     height: 112px;
-  }
-  .isu-gauge {
-    width: 72px;
-    bottom: 122px;
-  }
-  .isu-bub {
-    right: calc(2% + 76px);
-    bottom: 80px;
   }
 }
