@@ -1,6 +1,6 @@
 /* ===== 飛ぶ椅子（隠しギミック） =====
    置き方: <div data-isu data-isu-anchor="#comment-section"></div>（CSS は style/isu.css）
-   広い画面ではコメント欄の左に訪問者・右に椅子。狭い画面ではこの div がコメント欄の下の余白になり、その左右に置く。
+   広い画面ではコメント欄の高さで、画面の左端に訪問者・右端に椅子。狭い画面ではこの div がコメント欄の下の余白になり、その左右に置く。
    訪問者はつまんでページ内のどこへでも動かせる（離すと少し落ちる）。
    椅子に乗せる（または椅子をタップ）と縛られて打ち上がり、画面が暗くなって
    隠しゲーム「荘園ころころ」(GOAL) へ移動する。 */
@@ -139,9 +139,9 @@
       strip.classList.toggle("isu-strip--narrow", !wide);
       var cx, base;
       if (wide) {
-        base = a.y + a.h; /* コメント欄の下端にそろえる */
-        cx = Math.min(a.x + a.w + 18, docW - cw - 8);
-        home = { x: Math.max(8, a.x - vw - 18), y: base - vw };
+        base = a.y + a.h; /* コメント欄の下端にそろえて、画面の左端・右端に置く */
+        cx = docW - cw - 16;
+        home = { x: 16, y: base - vw };
       } else {
         var s = pageBox(strip);
         base = s.y + s.h - 4;
