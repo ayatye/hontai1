@@ -20,7 +20,7 @@
       },
       {
         title: "サバイバー・ハンター一覧",
-        url: "/honntai/情報/情報.html",
+        url: "/honntai/zyouhou/zyouhou.html",
         views: 5020,
         category: "キャラ情報",
       },
@@ -120,7 +120,7 @@
       },
       {
         title: "キャラ攻略：全キャラページを最新の調整内容に更新（53キャラ）",
-        url: "/honntai/情報/情報.html",
+        url: "/honntai/zyouhou/zyouhou.html",
         date: "2026-11-16",
         tag: "キャラ情報",
       },

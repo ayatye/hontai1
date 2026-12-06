@@ -24,7 +24,7 @@ const HIDARI_MODULES = ["mokuji"];
 // ===== カテゴリー一覧 =====
 const HIDARI_MENU = [
   { label: "最新情報", link: "/honntai/saisinn/saisinn.html", match: "/saisinn/" },
-  { label: "キャラ情報", link: "/honntai/情報/情報.html", match: "/情報/" },
+  { label: "キャラ情報", link: "/honntai/zyouhou/zyouhou.html", match: "/zyouhou/" },
   { label: "サバイバーランキング", link: "/honntai/sabaran/sabaran.html", match: "/sabaran/" },
   { label: "ハンターランキング", link: "/honntai/hanran/hanran.html", match: "/hanran/" },
   { label: "調整まとめ", link: "/honntai/tyousei/tyousei.html", match: "/tyousei/" },

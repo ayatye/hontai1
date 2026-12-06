@@ -11,7 +11,7 @@
 const MENU_TILES = [
   { icon: "🏠", label: "ホーム", href: "/" },
   { icon: "📰", label: "最新情報", href: "/honntai/saisinn/saisinn.html" },
-  { icon: "👥", label: "キャラ一覧", href: "/honntai/情報/情報.html" },
+  { icon: "👥", label: "キャラ一覧", href: "/honntai/zyouhou/zyouhou.html" },
   { icon: "🏆", label: "サバイバー<br>ティア表", href: "/honntai/sabaran/sabaran.html" },
   { icon: "⚔️", label: "ハンター<br>ティア表", href: "/honntai/hanran/hanran.html" },
   { icon: "🔧", label: "調整まとめ", href: "/honntai/tyousei/tyousei.html" },

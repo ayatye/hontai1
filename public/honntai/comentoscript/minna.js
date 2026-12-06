@@ -32,8 +32,8 @@ const FETCH_MAX = 80; // NGワードで弾く分を見込んで多めに取得
 // 旧コメント（ページ名を保存していなかった頃）の表示名とリンク先
 const OLD_PAGES = {
   index: ["トップページ", "/"],
-  hanta: ["ハンター攻略ページ", "/honntai/情報/情報.html"],
-  sabaiba: ["サバイバー攻略ページ", "/honntai/情報/情報.html"],
+  hanta: ["ハンター攻略ページ", "/honntai/zyouhou/zyouhou.html"],
+  sabaiba: ["サバイバー攻略ページ", "/honntai/zyouhou/zyouhou.html"],
   ibento: ["イベント情報", "/honntai/ibento/ibento.html"],
   korabo: ["コラボ情報", "/honntai/korabo/korabo.html"],
   purozinnkaku: ["人格解説", "/honntai/purozinnkaku/purozinnkaku.html"],
@@ -53,7 +53,7 @@ const OLD_PAGES = {
   sigati: ["初心者が中級者になるステップ", "/honntai/sigati/sigati.html"],
   sigatu: ["初心者に使ってほしいキャラ", "/honntai/sigatu/sigatu.html"],
   yougo: ["用語集", "/honntai/yougo/yougo.html"],
-  zyouhou: ["キャラ情報", "/honntai/情報/情報.html"],
+  zyouhou: ["キャラ情報", "/honntai/zyouhou/zyouhou.html"],
 };
 
 const ICONS = [

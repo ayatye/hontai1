@@ -30,12 +30,13 @@ public/
    ├─ hantazinnkaku/ sabazinnkaku/ purozinnkaku/    人格解説
    ├─ gekiatuhannta/ gekisaba/ chat/                特集・チャット
    ├─ idv-program-slider/                           情報発表番組の記事
-   └─ 情報/                                       ※日本語ディレクトリ名(contact/ はお問い合わせ)
+   └─ zyouhou/                                    キャラ一覧(旧 情報/。contact/ はお問い合わせ)
 ```
 
 ディレクトリ名は日本語のローマ字造語(`honntai`, `hanta`, `sabaiba` …)。綴りは不規則(例: `sabaiba`, `hukusyuusya`)なので**推測で作らず既存名を `ls` で確認する**。
 `honntai/最新情報/**` は `firebase.json` で `honntai/saisinn/saisinn.html` に 301 リダイレクトされている。
 `honntai/お問い合わせ/**` は `honntai/contact/contact.html` に 301 リダイレクト(2026-10 に移行)。
+`honntai/情報/**` は `honntai/zyouhou/zyouhou.html` に 301 リダイレクト(2026-12 に移行)。
 
 ## 階層ごとの相対パス(最重要)
 
@@ -74,7 +75,7 @@ HTML は 3 種類の深さに分かれ、共有 CSS/JS への相対パスが**�
 ### 相対パスと絶対パスの使い分け
 - **HTML の `<link>` / `<script>` / ページ間 `<a>` / `<img>`**: 相対パス(上表)。
 - **JS の中で生成するリンクと画像**(`footer.js` `kyararisuto.js` `widget.js` `program-slider.js` `script.js` 等): **ルート絶対パス**(`/honntai/sabaiba/isi/isi.html`, `/honntai/images/…`)。深さに依存しないので、JS データ側は絶対パスのまま書く。
-- ページ内 `<a href>` は深さで変わる例: 3階層から最新情報へ `../../saisinn/saisinn.html`、日本語ディレクトリへ `../../情報/情報.html`、`../../contact/contact.html`。
+- ページ内 `<a href>` は深さで変わる例: 3階層から最新情報へ `../../saisinn/saisinn.html`、キャラ一覧へ `../../zyouhou/zyouhou.html`、`../../contact/contact.html`。
 - canonical / og:url / og:image は `https://daigoroku.com/…` の**絶対URL**。ページ追加時は canonical・OGP・`last-modified`・`article:modified_time` も更新し、必要なら `sitemap.xml` にも追加する。
 
 ## 共有 CSS(`honntai/style/`)

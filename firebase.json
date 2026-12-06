@@ -1,7 +1,11 @@
 {
   "hosting": {
     "public": "public",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
     "redirects": [
       {
         "source": "/honntai/%E6%9C%80%E6%96%B0%E6%83%85%E5%A0%B1/%E6%9C%80%E6%96%B0%E6%83%85%E5%A0%B1.html",
@@ -22,12 +26,27 @@
         "source": "/honntai/お問い合わせ/**",
         "destination": "/honntai/contact/contact.html",
         "type": 301
+      },
+      {
+        "source": "/honntai/%E6%83%85%E5%A0%B1/**",
+        "destination": "/honntai/zyouhou/zyouhou.html",
+        "type": 301
+      },
+      {
+        "source": "/honntai/情報/**",
+        "destination": "/honntai/zyouhou/zyouhou.html",
+        "type": 301
       }
     ],
     "headers": [
       {
         "source": "/honntai/script/karenda.js",
-        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       }
     ]
   }
