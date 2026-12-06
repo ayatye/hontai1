@@ -123,7 +123,7 @@ AdSense の手動広告を、HTML に置いた**枠 `<div class="ad-slot" data-a
 - 手動枠を増やしたり減らしたりする判断は運営者が行うので、勝手に枠を大量追加・削除しない。
 - **広告を入れないページ**: `asobi/korokoro`(隠しミニゲーム)/ `puraibasi`(プライバシーポリシー)/ `uneizyouhou`(運営情報)/ `contact`(お問い合わせ)/ `sinndann`(荘園人格診断。世界観重視のダークデザイン)。`koukoku.css` / `koukoku.js` の読み込みも枠も入れない。
 - 2階層の記事ページで `side` 枠を `.side-column` で囲えないページ(サイドバーが flex の子で幅が崩れるもの)は、`.sidebar` の**内側の末尾**に置いている(`sabaran` / `hanran` と同じ方式)。
-- `index.html` は `h2-mae`(激熱キャラ特集の前)・`side`(`.side-column` 内、1210px 以下は非表示)・`kiji-sita` の3枠。
+- `index.html` は `h2-mae`(激熱キャラ特集の前)・`side`(`.side-column` 内、1210px 以下は非表示)の2枠。コメント欄の下の `kiji-sita` は飛ぶ椅子の邪魔になるので 2026-12 に運営者の判断で外した。
 
 ### 枠の置き方
 
