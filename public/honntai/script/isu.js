@@ -195,17 +195,13 @@
       busy = true;
       hv.classList.add("gone");
       isu.classList.add("tied", "s1");
-      bub.textContent = "え、ちょっと待って…";
-      bub.classList.add("on");
       gauge.classList.add("on");
       wait(1500)
         .then(function () {
           isu.classList.replace("s1", "s2");
-          bub.textContent = "う、浮いてる…！";
           return wait(950);
         })
         .then(function () {
-          bub.classList.remove("on");
           gauge.classList.remove("on");
           isu.classList.remove("s2");
           isu.classList.add("lit");
