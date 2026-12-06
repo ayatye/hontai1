@@ -79,8 +79,10 @@
     '<path class="siizun__cape" d="M15.5 17.5c-.4 5.5-1.6 9.5-3.5 13.5h18c-1.6-4-2.2-8-1.8-13.5z"/>' +
     // フードと顔
     '<circle class="siizun__hood" cx="22" cy="12" r="9"/>' +
+    '<path class="siizun__hood" d="M21 3.1c1.4-1.7 3.9-2.2 5.8-1.3-1.7.2-3.1 1.1-3.9 2.4z"/>' +
     '<ellipse class="siizun__face" cx="24.3" cy="13.4" rx="5.4" ry="4.9"/>' +
-    '<circle class="siizun__eye" cx="24.6" cy="13" r="1"/><circle class="siizun__eye" cx="27.8" cy="13" r="1"/>' +
+    '<ellipse class="siizun__eye" cx="24.6" cy="13" rx=".95" ry="1.1"/><ellipse class="siizun__eye" cx="27.8" cy="13" rx=".95" ry="1.1"/>' +
+    '<circle cx="24.9" cy="12.6" r=".3" fill="#fff"/><circle cx="28.1" cy="12.6" r=".3" fill="#fff"/>' +
     '<path class="siizun__clasp" d="M22.6 19.4l1.4-1.4 1.4 1.4-1.4 1.4z"/>' +
     // ランタン（腕ごと揺れる）
     '<g class="siizun__lantern">' +
