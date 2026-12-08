@@ -305,12 +305,14 @@
     layout();
     window.addEventListener("resize", layout);
     window.addEventListener("load", layout);
-    if (window.ResizeObserver && anchor) new ResizeObserver(layout).observe(anchor);
-    /* 画像・広告・コメントの読み込みで位置がずれるので、しばらく追いかける */
-    var follow = setInterval(layout, 800);
-    setTimeout(function () {
-      clearInterval(follow);
-    }, 30000);
+    /* 画像・広告・コメントの読み込みで上の高さが変わると位置がずれるので、ページの高さが変わるたびに置き直す */
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(layout);
+      ro.observe(document.body);
+      if (anchor) ro.observe(anchor);
+    }
+    /* 念のため、ずっと2秒ごとにも確認する（位置を測るだけなので軽い） */
+    setInterval(layout, 2000);
   }
 
   function init() {
