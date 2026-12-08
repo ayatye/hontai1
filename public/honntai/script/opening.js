@@ -11,6 +11,7 @@
    ・「視差効果を減らす」設定の端末では表示しない
    ・URLに ?op=1 を付けると毎回強制表示（確認用）
      ?op=escape で逃げ切り、?op=caught で追いつかれるを固定表示
+   ・隠れキャラ：5回に1回くらい荘園の訪問者が走り抜ける（?op=hm で必ず出る）
    ========================================================= */
 (function () {
   'use strict';
@@ -23,7 +24,7 @@
   var SCENARIO = 'random';       // 'random'：ランダム / 'escape'：逃げ切り / 'caught'：追いつかれる
   var CAUGHT_RATE = 0.5;         // random のとき「追いつかれる」が出る確率（0〜1）
 
-  var opParam = (location.search.match(/[?&]op=(1|escape|caught)\b/) || [])[1];
+  var opParam = (location.search.match(/[?&]op=(1|escape|caught|hm)\b/) || [])[1];
   if (opParam === 'escape' || opParam === 'caught') SCENARIO = opParam;
   if (window.DAIGOROKU_OPENING_SCENARIO) SCENARIO = window.DAIGOROKU_OPENING_SCENARIO;
   var force = window.DAIGOROKU_OPENING_FORCE === true || !!opParam;
@@ -54,7 +55,15 @@
     'border:1px solid rgba(27,23,38,.22);border-radius:999px;padding:6px 16px;font-size:13px;cursor:pointer;' +
     'font-family:inherit;letter-spacing:.05em}' +
     '#op-skip:hover{background:rgba(124,58,237,.12);border-color:#7c3aed;color:#7c3aed}' +
-    'html.op-lock,html.op-lock body{overflow:hidden!important}';
+    'html.op-lock,html.op-lock body{overflow:hidden!important}' +
+    /* 隠れキャラ：たまに荘園の訪問者が画面の手前を走り抜ける */
+    '#op-hm{position:absolute;left:-60px;bottom:9%;width:44px;height:44px;z-index:2;pointer-events:none;' +
+    'animation:op-hm-run 3.4s linear 1.1s forwards}' +
+    '#op-hm svg{width:100%;height:100%;overflow:visible;animation:op-hm-hop .3s ease-in-out infinite alternate}' +
+    '#op-hm .l2{opacity:0}#op-hm .l1{animation:op-hm-a .3s steps(1) infinite}#op-hm .l2{animation:op-hm-b .3s steps(1) infinite}' +
+    '@keyframes op-hm-run{to{left:calc(100% + 60px)}}' +
+    '@keyframes op-hm-hop{to{transform:translateY(-3px)}}' +
+    '@keyframes op-hm-a{0%{opacity:1}50%{opacity:0}}@keyframes op-hm-b{0%{opacity:0}50%{opacity:1}}';
 
   var style = document.createElement('style');
   style.textContent = css;
@@ -69,6 +78,29 @@
     '<button id="op-skip" type="button" aria-label="オープニングをスキップ">スキップ ›</button>';
   document.documentElement.appendChild(ov);
   document.documentElement.classList.add('op-lock');
+
+  /* 隠れキャラ：5回に1回くらい、荘園の訪問者が走り抜ける（?op=hm で必ず出る） */
+  var HM_RATE = 0.2;
+  if (/[?&]op=hm\b/.test(location.search) || Math.random() < HM_RATE) {
+    var hm = document.createElement('div');
+    hm.id = 'op-hm';
+    hm.setAttribute('aria-hidden', 'true');
+    hm.innerHTML =
+      '<svg viewBox="0 0 40 40">' +
+      '<path class="l1" d="M17.5 30.5l-3.5 5M24.5 30.5l3.5 4.5" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path class="l2" d="M19 31l.6 5.2M22.5 31l-.8 5.2" fill="none" stroke="#1e1b4b" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M15.5 18.5C11 21 8 25.5 6 31.5l7.5-.5c.6-3.5 1.6-6.5 3-9.5z" fill="#4f46e5"/>' +
+      '<path d="M15.5 17.5c-.4 5.5-1.6 9.5-3.5 13.5h18c-1.6-4-2.2-8-1.8-13.5z" fill="#312e81"/>' +
+      '<circle cx="22" cy="12" r="9" fill="#312e81"/>' +
+      '<path d="M21 3.1c1.4-1.7 3.9-2.2 5.8-1.3-1.7.2-3.1 1.1-3.9 2.4z" fill="#312e81"/>' +
+      '<ellipse cx="24.3" cy="13.4" rx="5.4" ry="4.9" fill="#fdecd8"/>' +
+      '<ellipse cx="24.6" cy="13" rx=".95" ry="1.1" fill="#1e1b4b"/><ellipse cx="27.8" cy="13" rx=".95" ry="1.1" fill="#1e1b4b"/>' +
+      '<path d="M26.3 21.3l4.6 1.4" fill="none" stroke="#1e1b4b" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<circle cx="32.4" cy="26.6" r="5.6" fill="#fbbf24" opacity=".3"/><path d="M31.6 22.4v1.8" stroke="#1e1b4b" stroke-width="1"/>' +
+      '<rect x="29.8" y="24.2" width="3.6" height="5" rx="1" fill="#f59e0b" stroke="#92400e" stroke-width=".7"/>' +
+      '</svg>';
+    ov.appendChild(hm);
+  }
 
   var cv = ov.querySelector('#op-canvas');
   var ctx = cv.getContext('2d');
