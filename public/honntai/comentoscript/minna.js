@@ -56,10 +56,11 @@ const OLD_PAGES = {
   zyouhou: ["キャラ情報", "/honntai/zyouhou/zyouhou.html"],
 };
 
+// コメントのアイコン：第五録オリジナルの「荘園の訪問者」いろいろなカット（2026-12 に差し替え）
 const ICONS = [
-  "ofensu", "posutomann", "kottousyou", "saisi", "youhei", "ouenndann",
-  "syouzyo", "kikaigisi", "kuugunn", "tyoukousi", "kisya",
-].map((n) => `/honntai/images/randomicon/${n}.jpeg`);
+  "kao", "aruku", "kakageru", "nozoku", "yorokobu", "mayoi",
+  "keeki", "sasu", "hasiru", "tumamare", "nemuri", "parasyuto",
+].map((n) => `/honntai/images/randomicon/hm-${n}.jpeg`);
 
 const ESCAPE_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 function escapeHtml(value) {
