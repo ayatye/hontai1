@@ -32,7 +32,7 @@ const {Engine,Bodies,Composite,Events,Body,Vertices}=Matter;
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d');
 const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),
  nextImg=document.getElementById('nextImg'),nextName=document.getElementById('nextName'),over=document.getElementById('over');
-let W,H,S,TOP,LINE,engine,items,cur,nxt,px,canDrop,score,best=0,fx,overT,running,maxLv=-1;
+let W,H,S,TOP,LINE,engine,items,cur,nxt,px,canDrop,score,best=0,fx,overT,warn=false,running,maxLv=-1;
 try{best=+localStorage.getItem('korokoro-best')||0}catch(e){}
 
 function size(){
@@ -110,7 +110,7 @@ function bg(){
  ctx.fillStyle='rgba(167,139,250,.07)';
  for(let y=TOP+20;y<H;y+=46)for(let x=(Math.round(y/46)%2)*23;x<W;x+=46){ctx.beginPath();ctx.moveTo(x,y-7);ctx.lineTo(x+6,y);ctx.lineTo(x,y+7);ctx.lineTo(x-6,y);ctx.fill()}
  ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(0,0,W,TOP);
- ctx.strokeStyle=overT>0?`rgba(239,68,68,${.5+.5*Math.sin(performance.now()/90)})`:'rgba(239,68,68,.55)';
+ ctx.strokeStyle=(overT>0||warn)?`rgba(239,68,68,${.5+.5*Math.sin(performance.now()/90)})`:'rgba(239,68,68,.55)';
  ctx.setLineDash([8,7]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,LINE);ctx.lineTo(W,LINE);ctx.stroke();ctx.setLineDash([]);
 }
 function draw(l,x,y,ang,off,alpha=1){
@@ -121,8 +121,12 @@ function frame(){
  if(running){
   Engine.update(engine,1000/60);
   const now=performance.now();
-  const high=items.some(b=>now-b.born>1200&&b.bounds.min.y<LINE&&b.speed<1.2);
-  overT=high?overT+1/60:0;if(overT>2)end();
+  /* 置いたあと止まった小物が、赤い線を完全に越えて（小物の下の端まで線より上に）いたら終わり。
+     線に触れているだけなら線が点滅するだけ */
+  const settled=items.filter(b=>now-b.born>1200&&b.speed<1.2);
+  warn=settled.some(b=>b.bounds.min.y<LINE);
+  const out=settled.some(b=>b.bounds.max.y<LINE);
+  overT=out?overT+1/60:0;if(overT>1.5)end();
  }
  ctx.clearRect(0,0,W,H);bg();
  if(running){
