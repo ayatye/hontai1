@@ -19,6 +19,16 @@ body.koro-page {
   overflow-x: clip;
 }
 
+/* 連続タップで拡大しない・長押しで選択しない */
+body.koro-page,
+body.koro-page * {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body.koro-page main {
   width: 100%;
   max-width: 1000px;
