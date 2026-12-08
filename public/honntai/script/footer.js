@@ -4,6 +4,15 @@
 (function () {
   "use strict";
 
+  // 看板キャラ「荘園の訪問者」（上へ戻るボタンなど）を全ページで読み込む
+  if (!document.querySelector("script[data-houmonsha-js]")) {
+    const hm = document.createElement("script");
+    hm.src = "/honntai/script/houmonsha.js?v=2026120801";
+    hm.defer = true;
+    hm.setAttribute("data-houmonsha-js", "");
+    document.head.appendChild(hm);
+  }
+
   // サバイバー一覧データ（画像付き）
   const survivors = [
     {

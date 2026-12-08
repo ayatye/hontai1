@@ -16,6 +16,7 @@
 ```
 public/
 ├─ index.html                 トップ
+├─ 404.html                   ページが見つからないとき(Firebase が自動で使う。迷子の訪問者)
 ├─ styles.css                 トップ用の基本CSS
 ├─ ads.txt / robots.txt / sitemap*.xml / google*.html / *.txt   公開用メタファイル(触る時は要注意)
 └─ honntai/
@@ -107,6 +108,7 @@ HTML は 3 種類の深さに分かれ、共有 CSS/JS への相対パスが**�
 | `script.js` | トップ用の特集タイル生成(`topics` `events` `tisikis` `masters`) | `isMobile` で画像を出し分け |
 | `siizun.js` | シーズン残りメーター(CSS は `style/siizun.css`)。データは冒頭の `SIIZUN_DATA` だけ。時刻はJST、終了日未発表の間は `yosou: true` | `[data-siizun]`(トップ)。読み込みは `siizun.js?v=日付` |
 | `isu.js` | 飛ぶ椅子(隠しギミック。CSS は `style/isu.css`)。広い画面はコメント欄の高さで画面の左端に訪問者・右端に椅子、狭い画面はコメント欄の下の余白(`.isu-strip--narrow`)の左右。訪問者・椅子は body 直下にページ座標で置き、訪問者はつまんでどこへでも動かせる(離すと少し落ちる)。椅子に乗せると打ち上がり、暗転して `asobi/korokoro.html` へ移動 | `[data-isu data-isu-anchor="#comment-section"]`(トップのコメント欄の直後)。読み込みは `isu.js?v=日付` |
+| `houmonsha.js` | 看板キャラ「荘園の訪問者」(CSS も中に入っている)。`<span data-houmonsha="ポーズ">` で描く(tatu/kakageru/sasu/yorokobu/mayoi/keeki/nozoku、あとから追加した要素も自動)。自動で付くもの：右下の「上へ戻る」ボタン(`body[data-hm-notop]` で無効)、コメント投稿後に喜ぶ(minna.js が `houmonsha:yorokobu` を投げる)、最新情報の先頭記事の NEW、座談会の「強化・弱体化まとめ」の指さし | **footer.js が自動で読み込む**(全ページ)。404.html は直接読み込む |
 | `karenda.js` | 第五カレンダー(誕生日・イベント・コラボ・大会)。データは冒頭の `KARENDA_DATA` だけ | `[data-karenda="page"]`(karenda/karenda.html)/ `[data-karenda="mini"]`(トップ)。`firebase.json` で `no-cache`。読み込みは `karenda.js?v=日付` |
 
 コメント欄は全ページ共通で `comentoscript/minna.js` 1本(2026-10 に統合)。どのページでもサイト全体の新しいコメントを50件表示し、各コメントに「📍 ○○より」と書かれたページへのリンクを付ける。投稿時に `pagePath`(URLパス)と `pageTitle`(`<title>` の「 - 」より前)を保存する。旧コメント(`pageId` だけのもの)の表示名は `minna.js` の `OLD_PAGES`。自動削除はしない。投稿前チェック(NGワード・連投制限)は `script/ngcomento.js` の `window.ngcomentoCheck`。新規ページは深さに合わせて `…/comentoscript/minna.js` を読み込むだけでよい(Firebase の `apiKey` 等は Web 用で公開前提。保護は Firestore ルール側)。

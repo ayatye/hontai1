@@ -134,7 +134,7 @@ async function loadComments() {
 
   box.innerHTML = html.length
     ? html.join("")
-    : '<p class="comment-empty">まだコメントはありません。最初のコメントを書いてみませんか？</p>';
+    : '<div class="comment-empty hm-empty"><span data-houmonsha="nozoku"></span><span class="hm-empty__line"></span><p>まだコメントはありません。最初のひとことを待ってるで。</p></div>';
 }
 
 // 見出しの下に説明を1行
@@ -180,6 +180,8 @@ if (form) {
       nameEl.value = "";
       textEl.value = "";
       await loadComments();
+      // 訪問者が跳ねて喜ぶ（houmonsha.js）
+      document.dispatchEvent(new CustomEvent("houmonsha:yorokobu"));
     } catch (err) {
       console.error("[minna] 投稿に失敗", err);
       alert("投稿に失敗しました。時間をおいてもう一度お試しください。");

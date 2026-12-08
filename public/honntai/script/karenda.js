@@ -372,6 +372,10 @@
 
   /* ---------- 見た目（このファイルだけで完結させる） ---------- */
   const css = `
+    /* 誕生日の日に、ケーキを持った訪問者（houmonsha.js が描く） */
+    .krd-hm{display:inline-block;flex:none;width:40px;height:40px;margin-left:auto}
+    .krd-hm--card{width:30px;height:30px;margin-left:6px;vertical-align:middle}
+
   .krd{--krd-p:#7c3aed;--krd-pd:#5b21b6;--krd-l:#ede9fe;--krd-line:#e4dff5;--krd-ink:#1e1b4b;--krd-sub:#6b7280;
     --krd-ev:#d97706;--krd-ev-soft:#fef3c7;--krd-ko:#0e7490;--krd-ko-soft:#cffafe;--krd-tk:#15803d;--krd-tk-soft:#dcfce7;--krd-bg:#4338ca;--krd-bg-soft:#e0e7ff;
     --krd-bd:#db2777;--krd-bd-soft:#fce7f3;
@@ -566,7 +570,8 @@
       .map(
         (b) =>
           '<a class="krd-w__bd krd-w__bd--today" href="' + esc(b.link) + '">' + avatar(b) +
-          '<span><span class="krd-w__bd-name">' + esc(b.name) + '</span><br><span class="krd-w__bd-sub">今日が誕生日（' + sideLabel(b) + "）</span></span></a>"
+          '<span><span class="krd-w__bd-name">' + esc(b.name) + '</span><br><span class="krd-w__bd-sub">今日が誕生日（' + sideLabel(b) + "）</span></span>" +
+          '<span class="krd-hm" data-houmonsha="keeki" aria-hidden="true"></span></a>'
       )
       .join("");
     bdHTML += nextBirthdays(today, todays.length ? 1 : 2)
@@ -789,7 +794,10 @@
       const evs = eventsOn(day);
       const starts = events.filter((e) => e.s === day);
       let body = "";
-      if (bds.length) body += '<p class="krd-card__sec">誕生日</p><ul class="krd-list">' + bds.map((b) => bdRow(b, true)).join("") + "</ul>";
+      if (bds.length)
+        body +=
+          '<p class="krd-card__sec">誕生日<span class="krd-hm krd-hm--card" data-houmonsha="keeki" aria-hidden="true"></span></p><ul class="krd-list">' +
+          bds.map((b) => bdRow(b, true)).join("") + "</ul>";
       const sorted = evs;
       if (sorted.length) body += '<p class="krd-card__sec">この日に開催中</p><ul class="krd-list">' + sorted.map((e) => eventRow(e, today, day)).join("") + "</ul>";
       if (!body) body = '<p class="krd-empty">この日の予定はありません。</p>';
