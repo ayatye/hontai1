@@ -60,6 +60,7 @@
       <div class="koro-main">
         <div class="koro-box">
           <canvas id="cv" aria-label="ゲーム画面。左右に動かして、タップで小物を落とす"></canvas>
+          <button class="koro-rot" id="rotBtn" type="button" aria-label="持っている小物を回す" hidden><span aria-hidden="true">↻</span>回す</button>
           <div class="over" id="over">
             <p class="over-title">箱がいっぱい…</p>
             <p>スコア</p>
@@ -89,10 +90,6 @@
             <div class="score" id="score">0</div>
             <div class="best" id="best">ベスト 0</div>
           </div>
-          <div class="koro-card">
-            <p class="koro-label">次の小物</p>
-            <div class="next"><img id="nextImg" alt="" /><span id="nextName"></span></div>
-          </div>
           <div class="koro-card wide">
             <p class="koro-label">みんなのランキング TOP10</p>
             <ol class="rank-list" id="rankList"><li class="rank-empty">読み込み中…</li></ol>
@@ -105,7 +102,7 @@
             </p>
           </div>
           <div class="koro-card wide small">
-            左右に動かしてタップ（クリック）で落とす。小物が赤い線を完全に越えた（下の端まで線より上に出た）まま止まると終わり。線に触れるだけならセーフ。訪問者どうしが合体すると「脱出」でボーナス300点。<br />
+            左右に動かしてタップ（クリック）で落とす。細長い小物は「↻回す」（PCは↑キー）で向きを変えられる。小物が赤い線を完全に越えた（下の端まで線より上に出た）まま止まると終わり。線に触れるだけならセーフ。訪問者どうしが合体すると「脱出」でボーナス300点。<br />
             <button class="koro-btn koro-btn--small" id="reset" type="button">はじめから</button>
           </div>
         </div>
@@ -116,6 +113,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
     <script src="../script/ngcomento.js"></script>
     <script type="module" src="ranking.js?v=2026120901"></script>
-    <script src="korokoro.js?v=2026120901"></script>
+    <script src="korokoro.js?v=2026120902"></script>
   </body>
 </html>

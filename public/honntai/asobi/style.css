@@ -124,6 +124,61 @@ body.koro-page main {
   box-shadow: 0 0 0 2px #b8862e inset, 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
+/* 回すボタン（キャンバスの左上、スコアの下） */
+.koro-rot {
+  position: absolute;
+  top: 74px;
+  left: 18px;
+  z-index: 3;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid rgba(251, 191, 36, 0.8);
+  border-radius: 50%;
+  background: rgba(30, 27, 75, 0.85);
+  color: #fde68a;
+  font: 700 11px "M PLUS Rounded 1c", sans-serif;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.koro-rot span {
+  font-size: 20px;
+  line-height: 1;
+  margin-bottom: 1px;
+}
+
+.koro-rot[hidden] {
+  display: none;
+}
+
+.koro-rot.spin span {
+  animation: koro-spin 0.3s ease;
+}
+
+@keyframes koro-spin {
+  from { transform: rotate(-45deg); }
+  to { transform: none; }
+}
+
+.koro-rot:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .koro-rot {
+    top: 62px;
+    left: 14px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
 .koro-box canvas {
   display: block;
   width: 100%;

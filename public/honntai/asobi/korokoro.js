@@ -41,8 +41,18 @@ function size(){
  ctx.setTransform(dpr,0,0,dpr,0,0);TOP=Math.round(118*S);LINE=TOP+Math.round(8*S);
 }
 const rnd=()=>Math.floor(Math.random()*5);
-function setNext(n){nxt=n===undefined?rnd():n;nextImg.src=imgs[nxt].src;nextName.textContent=ITEMS[nxt].n}
+function setNext(n){nxt=n===undefined?rnd():n;if(nextImg){nextImg.src=imgs[nxt].src;nextName.textContent=ITEMS[nxt].n}}
 const HW=l=>ITEMS[l].w*S/2,HH=l=>ITEMS[l].h*S/2;
+/* 回したときの幅・高さ（落とす位置のはみ出し防止用） */
+const HWa=(l,a)=>(Math.abs(ITEMS[l].w*Math.cos(a))+Math.abs(ITEMS[l].h*Math.sin(a)))*S/2,
+ HHa=(l,a)=>(Math.abs(ITEMS[l].w*Math.sin(a))+Math.abs(ITEMS[l].h*Math.cos(a)))*S/2;
+/* 丸以外の小物は、落とす前に回せる（45度ずつ） */
+let curAng=0;
+const rotBtn=document.getElementById('rotBtn');
+const canRotate=l=>ITEMS[l].t!=='c';
+function syncRot(){if(rotBtn)rotBtn.hidden=!(running&&canRotate(cur))}
+function rotate(){if(!running||!canRotate(cur))return;curAng=(curAng+Math.PI/4)%(Math.PI*2);if(rotBtn){rotBtn.classList.remove('spin');void rotBtn.offsetWidth;rotBtn.classList.add('spin')}}
+if(rotBtn)rotBtn.addEventListener('click',rotate);
 function mark(l){if(l<=maxLv)return;maxLv=l;[...order.children].forEach((li,i)=>li.classList.toggle('here',i===maxLv))}
 
 /* ---------- 途中保存（画面を閉じても続きから） ----------
@@ -68,22 +78,23 @@ function start(saved){
   for(const [l,x,y,a] of saved.items){if(!ITEMS[l])continue;const b=add(l,x*S,y*S);Body.setAngle(b,a||0);b.born=now-600}
   popText(W/2,H*0.45,'続きから再開','#fbbf24');
  }
- scoreEl.textContent=score;bestEl.textContent='ベスト '+best;over.classList.remove('on');running=true;
+ scoreEl.textContent=score;bestEl.textContent='ベスト '+best;over.classList.remove('on');running=true;curAng=0;syncRot();
 }
-function add(l,x,y,vy=0){
+function add(l,x,y,vy=0,ang){
  const it=ITEMS[l],o={restitution:.15,friction:.08,frictionStatic:.15,frictionAir:.003,density:.0012,label:'item'};let b,off={x:0,y:0};
  if(it.t==='c')b=Bodies.circle(x,y,it.r*S,o);
  else if(it.t==='r')b=Bodies.rectangle(x,y,it.w*S,it.h*S,{...o,chamfer:{radius:it.ch*S}});
  else{const vs=Vertices.chamfer(it.v.map(p=>({x:p[0]*S,y:p[1]*S})),it.ch*S,-1,2,14);const c=Vertices.centre(vs);off={x:-c.x,y:-c.y};b=Bodies.fromVertices(x,y,[vs],o)}
  b.lv=l;b.off=off;b.born=performance.now();
- Body.setAngle(b,(Math.random()-.5)*0.3);Body.setVelocity(b,{x:0,y:vy});
+ Body.setAngle(b,ang===undefined?(Math.random()-.5)*0.3:ang);Body.setVelocity(b,{x:0,y:vy});
  Composite.add(engine.world,b);items.push(b);mark(l);return b;
 }
 function drop(){
  if(!running||!canDrop)return;canDrop=false;
- const hw=HW(cur);add(cur,Math.min(Math.max(px,hw+2),W-hw-2),TOP-HH(cur)*0.2,2);
- cur=nxt;setNext();setTimeout(()=>canDrop=true,520);
+ const hw=HWa(cur,curAng);add(cur,Math.min(Math.max(px,hw+2),W-hw-2),TOP-HHa(cur,curAng)*0.2,2,curAng);
+ cur=nxt;setNext();curAng=0;syncRot();setTimeout(()=>canDrop=true,520);
 }
+
 function burst(x,y,col){for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*3;fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:1,c:col,s:2+Math.random()*3*S})}}
 function popText(x,y,t,c){fx.push({x,y,txt:t,t:1.2,c})}
 function merge(e){
@@ -100,7 +111,7 @@ function merge(e){
  }
 }
 function end(){
- running=false;clearSave();if(score>best){best=score;try{localStorage.setItem('korokoro-best',best)}catch(e){}}
+ running=false;clearSave();syncRot();if(score>best){best=score;try{localStorage.setItem('korokoro-best',best)}catch(e){}}
  document.getElementById('ovScore').textContent=score;
  document.getElementById('ovBest').textContent='ベスト '+best+'　／　'+ITEMS[Math.max(0,maxLv)].n+'まで作れた';
  bestEl.textContent='ベスト '+best;over.classList.add('on');over.scrollTop=0;
@@ -218,11 +229,20 @@ function frame(){
  }
  ctx.clearRect(0,0,W,H);bg();
  if(running){
-  const hw=HW(cur),hh=HH(cur),x=Math.min(Math.max(px,hw+2),W-hw-2),y=TOP-hh*0.2;
+  const hw=HWa(cur,curAng),hh=HHa(cur,curAng),x=Math.min(Math.max(px,hw+2),W-hw-2),y=TOP-hh*0.2;
   ctx.strokeStyle='rgba(251,191,36,.25)';ctx.lineWidth=2;ctx.setLineDash([3,6]);
   ctx.beginPath();ctx.moveTo(x,TOP);ctx.lineTo(x,H);ctx.stroke();ctx.setLineDash([]);
   const hs=64*S;ctx.drawImage(hero,x-hs/2,Math.max(-hs*0.1,y-hh-hs*0.92),hs,hs);
-  draw(cur,x,y,0,{x:0,y:0},canDrop?1:.35);
+  draw(cur,x,y,curAng,{x:0,y:0},canDrop?1:.35);
+  /* 上に「つぎ」とスコア（スマホでも見えるように箱の中に出す） */
+  const bw=58*S,bx=W-bw-8*S,by=8*S;
+  ctx.fillStyle='rgba(255,255,255,.08)';ctx.strokeStyle='rgba(167,139,250,.45)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.roundRect(bx,by,bw,bw+16*S,10*S);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#c4b5fd';ctx.font=`700 ${Math.round(11*S+2)}px "M PLUS Rounded 1c",sans-serif`;ctx.textAlign='center';ctx.fillText('つぎ',bx+bw/2,by+14*S);
+  const nw=ITEMS[nxt].w,nh=ITEMS[nxt].h,k=(bw-14*S)/Math.max(nw,nh);
+  ctx.drawImage(imgs[nxt],bx+bw/2-nw*k/2,by+16*S+(bw-nh*k)/2-4*S,nw*k,nh*k);
+  ctx.textAlign='left';ctx.fillStyle='#b3a9e0';ctx.font=`700 ${Math.round(11*S+2)}px "M PLUS Rounded 1c",sans-serif`;ctx.fillText('スコア',10*S,20*S);
+  ctx.fillStyle='#fff';ctx.font=`800 ${Math.round(22*S+4)}px "M PLUS Rounded 1c",sans-serif`;ctx.fillText(String(score),10*S,46*S);
  }
  for(const b of items)draw(b.lv,b.position.x,b.position.y,b.angle,{x:b.off.x*Math.cos(0),y:b.off.y});
  fx=fx.filter(f=>f.t>0);
@@ -239,7 +259,7 @@ cv.addEventListener('pointermove',pos);
 cv.addEventListener('pointerdown',pos);
 cv.addEventListener('pointerup',e=>{pos(e);drop()});
 addEventListener('keydown',e=>{if(!running)return;
- if(e.key==='ArrowLeft')px-=14*S;else if(e.key==='ArrowRight')px+=14*S;else if(e.key===' '||e.key==='Enter'){e.preventDefault();drop()}});
+ if(e.key==='ArrowLeft')px-=14*S;else if(e.key==='ArrowRight')px+=14*S;else if(e.key===' '||e.key==='Enter'){e.preventDefault();drop()}else if(e.key==='ArrowUp'||e.key==='r'||e.key==='R'){e.preventDefault();rotate()}});
 const restart=()=>{clearSave();document.getElementById('rankDone').textContent='';document.getElementById('shareMsg').textContent='';myRankId=null;showRanks();if(engine){Composite.clear(engine.world,false);Engine.clear(engine)}start()};
 document.getElementById('retry').addEventListener('click',restart);
 document.getElementById('reset').addEventListener('click',restart);
