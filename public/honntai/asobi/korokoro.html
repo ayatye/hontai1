@@ -65,6 +65,20 @@
             <p>スコア</p>
             <b id="ovScore">0</b>
             <p id="ovBest"></p>
+            <div class="rank-in" id="rankIn" hidden>
+              <p class="rank-in__msg">みんなのランキング <b id="rankPos"></b>位に入った！名前を入れてな</p>
+              <form id="rankForm" class="rank-form">
+                <input id="rankName" maxlength="12" placeholder="名前（12文字まで）" autocomplete="nickname" />
+                <button type="submit" class="koro-btn koro-btn--small">登録</button>
+              </form>
+              <p id="rankMsg" class="rank-msg" role="status"></p>
+            </div>
+            <p id="rankDone" class="rank-done" role="status"></p>
+            <div class="over-share">
+              <button class="koro-btn koro-btn--share" id="shareBtn" type="button">結果をシェア</button>
+              <a class="koro-btn koro-btn--x" id="shareX" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener">Xでポスト</a>
+            </div>
+            <p id="shareMsg" class="rank-msg" role="status"></p>
             <button class="koro-btn" id="retry" type="button">もう一回</button>
             <a href="../zyouhou/zyouhou.html">ひと休みにキャラ攻略を見る →</a>
           </div>
@@ -78,6 +92,10 @@
           <div class="koro-card">
             <p class="koro-label">次の小物</p>
             <div class="next"><img id="nextImg" alt="" /><span id="nextName"></span></div>
+          </div>
+          <div class="koro-card wide">
+            <p class="koro-label">みんなのランキング TOP10</p>
+            <ol class="rank-list" id="rankList"><li class="rank-empty">読み込み中…</li></ol>
           </div>
           <div class="koro-card wide">
             <p class="koro-label">進化表（小さい順）</p>
@@ -96,6 +114,8 @@
     </main>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
-    <script src="korokoro.js?v=2026120802"></script>
+    <script src="../script/ngcomento.js"></script>
+    <script type="module" src="ranking.js?v=2026120901"></script>
+    <script src="korokoro.js?v=2026120901"></script>
   </body>
 </html>

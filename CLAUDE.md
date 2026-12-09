@@ -31,7 +31,7 @@ public/
    ├─ hantazinnkaku/ sabazinnkaku/ purozinnkaku/    人格解説
    ├─ gekiatuhannta/ gekisaba/ chat/                特集・チャット
    ├─ idv-program-slider/                           情報発表番組の記事
-   ├─ asobi/korokoro.html + korokoro.js + style.css   **隠し**ミニゲーム「荘園ころころ」(トップの飛ぶ椅子を打ち上げると暗転してこのページへ移動する。左上に「← 第五録トップへ」ボタン。`noindex`・サイドバー/sitemap には載せない。ヘッダー・サイドバー・フッター・コメント・広告なしのゲーム専用ページ。落ち物合体。物理は cdnjs の Matter.js 0.19.0。小物の形・大きさ・点数は korokoro.js 冒頭の ITEMS。途中の盤面は localStorage `korokoro-save` に保存して次回続きから。ゲームオーバーは止まった小物が赤い線を完全に越えて1.5秒(触れているだけなら線が点滅するだけ)。連続タップでの拡大は viewport と touch-action で防止)
+   ├─ asobi/korokoro.html + korokoro.js + style.css   **隠し**ミニゲーム「荘園ころころ」(トップの飛ぶ椅子を打ち上げると暗転してこのページへ移動する。左上に「← 第五録トップへ」ボタン。`noindex`・サイドバー/sitemap には載せない。ヘッダー・サイドバー・フッター・コメント・広告なしのゲーム専用ページ。落ち物合体。物理は cdnjs の Matter.js 0.19.0。小物の形・大きさ・点数は korokoro.js 冒頭の ITEMS。途中の盤面は localStorage `korokoro-save` に保存して次回続きから。ゲームオーバーは止まった小物が赤い線を完全に越えて1.5秒(触れているだけなら線が点滅するだけ)。結果のシェア(Web Share API / X)、みんなのランキング TOP10(`asobi/ranking.js`、Firestore の `korokoro_ranking`。名前はNGワードを `ngcomentoIsBanned` で確認)。**ランキングの書き込みには Firebase コンソールの Firestore ルールで `korokoro_ranking` の read と create を許可する必要がある(ルールはリポジトリ外)**。連続タップでの拡大は viewport と touch-action で防止)
    └─ zyouhou/                                    キャラ一覧(旧 情報/。contact/ はお問い合わせ)
 ```
 
