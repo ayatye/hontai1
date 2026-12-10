@@ -41,8 +41,18 @@ function size(){
  ctx.setTransform(dpr,0,0,dpr,0,0);TOP=Math.round(118*S);LINE=TOP+Math.round(8*S);
 }
 const rnd=()=>Math.floor(Math.random()*5);
-function setNext(n){nxt=n===undefined?rnd():n;nextImg.src=imgs[nxt].src;nextName.textContent=ITEMS[nxt].n}
+function setNext(n){nxt=n===undefined?rnd():n;if(nextImg){nextImg.src=imgs[nxt].src;nextName.textContent=ITEMS[nxt].n}}
 const HW=l=>ITEMS[l].w*S/2,HH=l=>ITEMS[l].h*S/2;
+/* 回したときの幅・高さ（落とす位置のはみ出し防止用） */
+const HWa=(l,a)=>(Math.abs(ITEMS[l].w*Math.cos(a))+Math.abs(ITEMS[l].h*Math.sin(a)))*S/2,
+ HHa=(l,a)=>(Math.abs(ITEMS[l].w*Math.sin(a))+Math.abs(ITEMS[l].h*Math.cos(a)))*S/2;
+/* 丸以外の小物は、落とす前に回せる（45度ずつ） */
+let curAng=0;
+const rotBtn=document.getElementById('rotBtn');
+const canRotate=l=>ITEMS[l].t!=='c';
+function syncRot(){if(rotBtn)rotBtn.hidden=!(running&&canRotate(cur))}
+function rotate(){if(!running||!canRotate(cur))return;curAng=(curAng+Math.PI/4)%(Math.PI*2);if(rotBtn){rotBtn.classList.remove('spin');void rotBtn.offsetWidth;rotBtn.classList.add('spin')}}
+if(rotBtn)rotBtn.addEventListener('click',rotate);
 function mark(l){if(l<=maxLv)return;maxLv=l;[...order.children].forEach((li,i)=>li.classList.toggle('here',i===maxLv))}
 
 /* ---------- 途中保存（画面を閉じても続きから） ----------
@@ -68,22 +78,23 @@ function start(saved){
   for(const [l,x,y,a] of saved.items){if(!ITEMS[l])continue;const b=add(l,x*S,y*S);Body.setAngle(b,a||0);b.born=now-600}
   popText(W/2,H*0.45,'続きから再開','#fbbf24');
  }
- scoreEl.textContent=score;bestEl.textContent='ベスト '+best;over.classList.remove('on');running=true;
+ scoreEl.textContent=score;bestEl.textContent='ベスト '+best;over.classList.remove('on');running=true;curAng=0;syncRot();
 }
-function add(l,x,y,vy=0){
+function add(l,x,y,vy=0,ang){
  const it=ITEMS[l],o={restitution:.15,friction:.08,frictionStatic:.15,frictionAir:.003,density:.0012,label:'item'};let b,off={x:0,y:0};
  if(it.t==='c')b=Bodies.circle(x,y,it.r*S,o);
  else if(it.t==='r')b=Bodies.rectangle(x,y,it.w*S,it.h*S,{...o,chamfer:{radius:it.ch*S}});
  else{const vs=Vertices.chamfer(it.v.map(p=>({x:p[0]*S,y:p[1]*S})),it.ch*S,-1,2,14);const c=Vertices.centre(vs);off={x:-c.x,y:-c.y};b=Bodies.fromVertices(x,y,[vs],o)}
  b.lv=l;b.off=off;b.born=performance.now();
- Body.setAngle(b,(Math.random()-.5)*0.3);Body.setVelocity(b,{x:0,y:vy});
+ Body.setAngle(b,ang===undefined?(Math.random()-.5)*0.3:ang);Body.setVelocity(b,{x:0,y:vy});
  Composite.add(engine.world,b);items.push(b);mark(l);return b;
 }
 function drop(){
  if(!running||!canDrop)return;canDrop=false;
- const hw=HW(cur);add(cur,Math.min(Math.max(px,hw+2),W-hw-2),TOP-HH(cur)*0.2,2);
- cur=nxt;setNext();setTimeout(()=>canDrop=true,520);
+ const hw=HWa(cur,curAng);add(cur,Math.min(Math.max(px,hw+2),W-hw-2),TOP-HHa(cur,curAng)*0.2,2,curAng);
+ cur=nxt;setNext();curAng=0;syncRot();setTimeout(()=>canDrop=true,520);
 }
+
 function burst(x,y,col){for(let i=0;i<14;i++){const a=Math.random()*Math.PI*2,v=1+Math.random()*3;fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:1,c:col,s:2+Math.random()*3*S})}}
 function popText(x,y,t,c){fx.push({x,y,txt:t,t:1.2,c})}
 function merge(e){
@@ -94,16 +105,104 @@ function merge(e){
   const x=(a.position.x+b.position.x)/2,y=(a.position.y+b.position.y)/2,l=a.lv;
   Composite.remove(engine.world,a);Composite.remove(engine.world,b);
   items=items.filter(i=>i!==a&&i!==b);
-  if(l===ITEMS.length-1){score+=300;burst(x,y,'#fbbf24');burst(x,y,'#fff');popText(x,y,'脱出！ +300','#fbbf24')}
+  if(l===ITEMS.length-1){score+=300;escapeFx(x,y)}
   else{const n=add(l+1,x,y);n.born-=1000;score+=ITEMS[l+1].p;burst(x,y,'#fde68a');popText(x,y-HH(l+1)*0.4,'+'+ITEMS[l+1].p,'#fff')}
   scoreEl.textContent=score;
  }
 }
 function end(){
- running=false;clearSave();if(score>best){best=score;try{localStorage.setItem('korokoro-best',best)}catch(e){}}
+ running=false;clearSave();syncRot();if(score>best){best=score;try{localStorage.setItem('korokoro-best',best)}catch(e){}}
  document.getElementById('ovScore').textContent=score;
- document.getElementById('ovBest').textContent='ベスト '+best;bestEl.textContent='ベスト '+best;over.classList.add('on');
+ document.getElementById('ovBest').textContent='ベスト '+best+'　／　'+ITEMS[Math.max(0,maxLv)].n+'まで作れた';
+ bestEl.textContent='ベスト '+best;over.classList.add('on');over.scrollTop=0;
+ rankCheck();
 }
+
+/* ---------- 脱出（訪問者どうしの合体）の演出 ---------- */
+function escapeFx(x,y){
+ const cols=['#fbbf24','#fde68a','#a78bfa','#f472b6','#60a5fa','#fff'];
+ fx.push({k:'flash',t:1});
+ fx.push({k:'rise',x,y,t:2.6,t0:2.6});
+ fx.push({k:'banner',t:2.8,t0:2.8});
+ for(let i=0;i<90;i++)fx.push({k:'conf',x:Math.random()*W,y:-20-Math.random()*H*0.5,vx:(Math.random()-.5)*1.6,vy:1.5+Math.random()*2.5,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],w:(5+Math.random()*5)*S,t:3});
+ for(let i=0;i<3;i++)burst(x,y,i?'#fde68a':'#fff');
+}
+function drawFx(f){
+ if(f.k==='flash'){f.t-=.04;ctx.globalAlpha=Math.max(0,f.t)*.85;ctx.fillStyle='#fff7d6';ctx.fillRect(0,0,W,H);return}
+ if(f.k==='conf'){f.x+=f.vx;f.y+=f.vy;f.r+=f.vr;f.t-=.008;if(f.y>H+20)f.t=0;ctx.globalAlpha=Math.min(1,f.t);ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.r);ctx.fillStyle=f.c;ctx.fillRect(-f.w/2,-f.w/4,f.w,f.w/2);ctx.restore();return}
+ if(f.k==='rise'){
+  /* 合体した訪問者が、ランタンの光をまといながら空へのぼっていく */
+  f.t-=1/60;const p=1-f.t/f.t0,e=p*p,sz=(ITEMS[ITEMS.length-1].w*S)*(1-p*0.6);
+  const yy=f.y-(f.y+sz)*e,xx=f.x+Math.sin(p*9)*14*S;
+  ctx.globalAlpha=Math.min(1,f.t*2);
+  const g=ctx.createRadialGradient(xx,yy,0,xx,yy,sz*0.9);g.addColorStop(0,'rgba(251,191,36,.55)');g.addColorStop(1,'rgba(251,191,36,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(xx,yy,sz*0.9,0,7);ctx.fill();
+  ctx.drawImage(imgs[ITEMS.length-1],xx-sz/2,yy-sz*0.55,sz,sz*ITEMS[ITEMS.length-1].h/ITEMS[ITEMS.length-1].w);
+  if(Math.random()<.6)fx.push({x:xx+(Math.random()-.5)*sz*.5,y:yy+sz*.4,vx:(Math.random()-.5),vy:1+Math.random(),t:1,c:'#fde68a',s:2+Math.random()*2*S});
+  return}
+ if(f.k==='banner'){
+  f.t-=1/60;const p=1-f.t/f.t0,a=Math.min(1,p*6,f.t*2);const s=p<.12?.6+p/.12*.5:1.1-Math.min(.1,(p-.12));
+  ctx.globalAlpha=a;ctx.fillStyle='rgba(15,12,46,.72)';ctx.fillRect(0,H*0.36,W,H*0.2);
+  ctx.save();ctx.translate(W/2,H*0.45);ctx.scale(s,s);ctx.textAlign='center';
+  ctx.font=`900 ${Math.round(40*S+6)}px "Shippori Mincho",serif`;ctx.lineWidth=6*S;ctx.strokeStyle='#1e1b4b';ctx.strokeText('脱出成功！',0,0);
+  const tg=ctx.createLinearGradient(0,-30*S,0,10*S);tg.addColorStop(0,'#fff7d6');tg.addColorStop(1,'#fbbf24');ctx.fillStyle=tg;ctx.fillText('脱出成功！',0,0);
+  ctx.font=`800 ${Math.round(18*S+4)}px "M PLUS Rounded 1c",sans-serif`;ctx.fillStyle='#fff';ctx.fillText('ボーナス +300',0,30*S);
+  ctx.restore();return}
+}
+
+/* ---------- 結果のシェア ---------- */
+function shareText(){
+ return `荘園ころころで${score}点！（${ITEMS[Math.max(0,maxLv)].n}まで作れた）\n第五録のトップのどこかに、隠しゲームの入口があるで…\n#第五録 #荘園ころころ #第五人格`;
+}
+const SHARE_URL='https://daigoroku.com/';
+document.getElementById('shareBtn').addEventListener('click',async()=>{
+ const t=shareText(),msg=document.getElementById('shareMsg');
+ if(navigator.share){try{await navigator.share({text:t,url:SHARE_URL});return}catch(e){if(e&&e.name==='AbortError')return}}
+ try{await navigator.clipboard.writeText(t+'\n'+SHARE_URL);msg.textContent='結果の文章をコピーしたで'}catch(e){msg.textContent='コピーできへんかった…Xのボタンを使ってな'}
+});
+document.getElementById('shareX').addEventListener('click',e=>{
+ e.currentTarget.href='https://twitter.com/intent/tweet?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SHARE_URL);
+});
+
+/* ---------- みんなのランキング（TOP10） ---------- */
+const rankList=document.getElementById('rankList'),rankIn=document.getElementById('rankIn'),
+ rankForm=document.getElementById('rankForm'),rankName=document.getElementById('rankName'),rankMsg=document.getElementById('rankMsg');
+let myRankId=null,ranks=[];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function rankReady(){return new Promise(r=>{if(window.KoroRank)r(window.KoroRank);else document.addEventListener('koro-rank-ready',()=>r(window.KoroRank),{once:true})})}
+function showRanks(){
+ if(!ranks.length){rankList.innerHTML='<li class="rank-empty">まだ誰もいない。1位はあなたかも</li>';return}
+ rankList.innerHTML=ranks.map((r,i)=>`<li${r.id===myRankId?' class="me"':''}><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}</span><span class="sc">${r.score}</span></li>`).join('');
+}
+async function loadRanks(){
+ try{const K=await rankReady();ranks=await K.top10();showRanks();return true}
+ catch(e){rankList.innerHTML='<li class="rank-empty">ランキングを読み込めへんかった</li>';return false}
+}
+async function rankCheck(){
+ rankIn.hidden=true;rankMsg.textContent='';
+ if(score<=0)return;
+ if(!(await loadRanks()))return;
+ const pos=ranks.filter(r=>r.score>=score).length+1;
+ if(pos>10)return;
+ document.getElementById('rankPos').textContent=pos;
+ try{rankName.value=localStorage.getItem('korokoro-name')||''}catch(e){}
+ rankIn.hidden=false;rankForm.querySelector('button').disabled=false;
+}
+rankForm.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=rankName.value.trim().slice(0,12),btn=rankForm.querySelector('button');
+ if(!name){rankMsg.textContent='名前を入れてな';return}
+ if(window.ngcomentoIsBanned&&window.ngcomentoIsBanned(name)){rankMsg.textContent='その名前は使えへんみたい';return}
+ btn.disabled=true;rankMsg.textContent='登録中…';
+ try{
+  const K=await rankReady();myRankId=await K.submit(name,score,Math.max(0,maxLv));
+  try{localStorage.setItem('korokoro-name',name)}catch(e){}
+  await loadRanks();rankIn.hidden=true;
+  const p=ranks.findIndex(r=>r.id===myRankId);
+  document.getElementById('rankDone').textContent=p>=0?`ランキング ${p+1}位に登録したで！`:'登録したで！';
+ }catch(err){btn.disabled=false;rankMsg.textContent='登録できへんかった…時間をおいてもう一回試してな'}
+});
+loadRanks();
 function bg(){
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#241d5c');g.addColorStop(1,'#15123a');
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
@@ -130,15 +229,25 @@ function frame(){
  }
  ctx.clearRect(0,0,W,H);bg();
  if(running){
-  const hw=HW(cur),hh=HH(cur),x=Math.min(Math.max(px,hw+2),W-hw-2),y=TOP-hh*0.2;
+  const hw=HWa(cur,curAng),hh=HHa(cur,curAng),x=Math.min(Math.max(px,hw+2),W-hw-2),y=TOP-hh*0.2;
   ctx.strokeStyle='rgba(251,191,36,.25)';ctx.lineWidth=2;ctx.setLineDash([3,6]);
   ctx.beginPath();ctx.moveTo(x,TOP);ctx.lineTo(x,H);ctx.stroke();ctx.setLineDash([]);
   const hs=64*S;ctx.drawImage(hero,x-hs/2,Math.max(-hs*0.1,y-hh-hs*0.92),hs,hs);
-  draw(cur,x,y,0,{x:0,y:0},canDrop?1:.35);
+  draw(cur,x,y,curAng,{x:0,y:0},canDrop?1:.35);
+  /* 上に「つぎ」とスコア（スマホでも見えるように箱の中に出す） */
+  const bw=58*S,bx=W-bw-8*S,by=8*S;
+  ctx.fillStyle='rgba(255,255,255,.08)';ctx.strokeStyle='rgba(167,139,250,.45)';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.roundRect(bx,by,bw,bw+16*S,10*S);ctx.fill();ctx.stroke();
+  ctx.fillStyle='#c4b5fd';ctx.font=`700 ${Math.round(11*S+2)}px "M PLUS Rounded 1c",sans-serif`;ctx.textAlign='center';ctx.fillText('つぎ',bx+bw/2,by+14*S);
+  const nw=ITEMS[nxt].w,nh=ITEMS[nxt].h,k=(bw-14*S)/Math.max(nw,nh);
+  ctx.drawImage(imgs[nxt],bx+bw/2-nw*k/2,by+16*S+(bw-nh*k)/2-4*S,nw*k,nh*k);
+  ctx.textAlign='left';ctx.fillStyle='#b3a9e0';ctx.font=`700 ${Math.round(11*S+2)}px "M PLUS Rounded 1c",sans-serif`;ctx.fillText('スコア',10*S,20*S);
+  ctx.fillStyle='#fff';ctx.font=`800 ${Math.round(22*S+4)}px "M PLUS Rounded 1c",sans-serif`;ctx.fillText(String(score),10*S,46*S);
  }
  for(const b of items)draw(b.lv,b.position.x,b.position.y,b.angle,{x:b.off.x*Math.cos(0),y:b.off.y});
  fx=fx.filter(f=>f.t>0);
  for(const f of fx){
+  if(f.k){drawFx(f);ctx.globalAlpha=1;continue}
   if(f.txt){f.y-=.6;f.t-=.02;ctx.globalAlpha=Math.min(1,f.t);ctx.fillStyle=f.c;ctx.font=`800 ${Math.round(18*S+4)}px "M PLUS Rounded 1c",sans-serif`;ctx.textAlign='center';ctx.fillText(f.txt,f.x,f.y)}
   else{f.x+=f.vx;f.y+=f.vy;f.vy+=.08;f.t-=.03;ctx.globalAlpha=Math.max(0,f.t);ctx.fillStyle=f.c;ctx.beginPath();ctx.arc(f.x,f.y,f.s,0,7);ctx.fill()}
   ctx.globalAlpha=1;
@@ -150,8 +259,8 @@ cv.addEventListener('pointermove',pos);
 cv.addEventListener('pointerdown',pos);
 cv.addEventListener('pointerup',e=>{pos(e);drop()});
 addEventListener('keydown',e=>{if(!running)return;
- if(e.key==='ArrowLeft')px-=14*S;else if(e.key==='ArrowRight')px+=14*S;else if(e.key===' '||e.key==='Enter'){e.preventDefault();drop()}});
-const restart=()=>{clearSave();if(engine){Composite.clear(engine.world,false);Engine.clear(engine)}start()};
+ if(e.key==='ArrowLeft')px-=14*S;else if(e.key==='ArrowRight')px+=14*S;else if(e.key===' '||e.key==='Enter'){e.preventDefault();drop()}else if(e.key==='ArrowUp'||e.key==='r'||e.key==='R'){e.preventDefault();rotate()}});
+const restart=()=>{clearSave();document.getElementById('rankDone').textContent='';document.getElementById('shareMsg').textContent='';myRankId=null;showRanks();if(engine){Composite.clear(engine.world,false);Engine.clear(engine)}start()};
 document.getElementById('retry').addEventListener('click',restart);
 document.getElementById('reset').addEventListener('click',restart);
 

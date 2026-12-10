@@ -124,6 +124,61 @@ body.koro-page main {
   box-shadow: 0 0 0 2px #b8862e inset, 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
+/* 回すボタン（キャンバスの左上、スコアの下） */
+.koro-rot {
+  position: absolute;
+  top: 74px;
+  left: 18px;
+  z-index: 3;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 2px solid rgba(251, 191, 36, 0.8);
+  border-radius: 50%;
+  background: rgba(30, 27, 75, 0.85);
+  color: #fde68a;
+  font: 700 11px "M PLUS Rounded 1c", sans-serif;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.koro-rot span {
+  font-size: 20px;
+  line-height: 1;
+  margin-bottom: 1px;
+}
+
+.koro-rot[hidden] {
+  display: none;
+}
+
+.koro-rot.spin span {
+  animation: koro-spin 0.3s ease;
+}
+
+@keyframes koro-spin {
+  from { transform: rotate(-45deg); }
+  to { transform: none; }
+}
+
+.koro-rot:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .koro-rot {
+    top: 62px;
+    left: 14px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
 .koro-box canvas {
   display: block;
   width: 100%;
@@ -149,6 +204,169 @@ body.koro-page main {
 
 .koro .over.on {
   display: flex;
+}
+
+.koro .over {
+  overflow-y: auto;
+  justify-content: safe center;
+}
+
+/* ランキング入り・シェア */
+.koro .rank-in {
+  width: 100%;
+  max-width: 300px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+}
+
+.koro .rank-in__msg {
+  margin: 0 0 8px;
+  color: #fde68a;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.koro .rank-in__msg b {
+  font-size: 22px;
+  color: #fbbf24;
+}
+
+.koro .rank-form {
+  display: flex;
+  gap: 8px;
+}
+
+.koro .rank-form input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(167, 139, 250, 0.6);
+  background: #fff;
+  color: #1e1b4b;
+  font: inherit;
+  font-size: 16px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.koro .rank-form .koro-btn--small {
+  margin-top: 0;
+}
+
+.koro .rank-msg,
+.koro .rank-done {
+  margin: 4px 0 0;
+  min-height: 1em;
+  font-size: 13px;
+  color: #c4b5fd;
+}
+
+.koro .rank-done {
+  color: #fbbf24;
+  font-weight: 700;
+}
+
+.koro .over-share {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.koro .koro-btn--share {
+  background: #a78bfa;
+  color: #fff;
+}
+
+.koro .koro-btn--x {
+  display: inline-flex;
+  align-items: center;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+}
+
+.koro .over a.koro-btn--x {
+  color: #fff;
+  font-size: 15px;
+}
+
+/* ランキング一覧 */
+.koro .rank-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.koro .rank-list li {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: #ede9fe;
+}
+
+.koro .rank-list li:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.koro .rank-list .rk {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  background: rgba(167, 139, 250, 0.25);
+}
+
+.koro .rank-list li:nth-child(1) .rk {
+  background: #fbbf24;
+  color: #1e1b4b;
+}
+
+.koro .rank-list li:nth-child(2) .rk {
+  background: #d1d5db;
+  color: #1e1b4b;
+}
+
+.koro .rank-list li:nth-child(3) .rk {
+  background: #d6a06a;
+  color: #1e1b4b;
+}
+
+.koro .rank-list .nm {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.koro .rank-list .sc {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.koro .rank-list li.me {
+  outline: 2px solid #fbbf24;
+}
+
+.koro .rank-list .rank-empty {
+  display: block;
+  color: #b3a9e0;
+  font-size: 13px;
 }
 
 .koro .over .over-title {
