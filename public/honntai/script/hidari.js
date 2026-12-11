@@ -42,6 +42,7 @@ const HIDARI_MENU = [
 
 // ===== 最近の更新(新しい順。5件くらいがちょうどいい) =====
 const KOUSIN = [
+  { date: "2026-12-11", title: "コラボ情報：B.Duckコラボ再登場（〜1/6）", link: "/honntai/korabo/korabo.html" },
   { date: "2026-12-11", title: "最新情報：12/10アップデート", link: "/honntai/saisinn/saisinn.html" },
   { date: "2026-12-11", title: "手記の加筆：12/10調整（叙事手法・倉庫拡張）", link: "/honntai/shukikahitsu/shukikahitsu.html" },
   { date: "2026-12-11", title: "「編集者」ロイ・カフィ攻略を正式スペックに更新", link: "/honntai/sabaiba/hennsyuusya/hennsyuusya.html" },
