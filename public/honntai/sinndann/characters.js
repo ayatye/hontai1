@@ -133,6 +133,10 @@ const CHARACTERS = [
   { name:"マイムアーティスト", key:"maimu", side:"survivor", who:-1, mind:-2, face:-2, time:2, conf:"中",
     note:"言葉を持たず、自分の世界にみんなを連れ戻したい人" },
 
+  // 『分岐点』第一弾＋キャラ紹介のみで判定。残りのストーリー公開後に見直す
+  { name:"編集者", key:"hennsyuusya", side:"survivor", who:-1, mind:-1, face:1, time:2, conf:"低",
+    note:"廃稿になった人生の初稿を、もう一度書き直そうとする人" },
+
   // ================= ハンター =================
   { name:"復讐者", key:"hukusyuusya", side:"hunter", who:-1, mind:-2, face:-2, time:2, conf:"中",
     note:"全てを奪われ、復讐以外の気持ちを失った人" },
