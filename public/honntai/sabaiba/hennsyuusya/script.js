@@ -19,7 +19,7 @@ const createChart = () => {
         labels: ["強さ", "弱さ"],
         datasets: [
           {
-            data: [5, 5], // テストサーバーのため評価は暫定
+            data: [10, 0], // 評価：10
             backgroundColor: [
               "rgba(255, 111, 97, 0.7)", // 半透明な赤色
               "rgba(241, 241, 241, 0.7)", // 半透明な灰色
@@ -48,7 +48,7 @@ const createChart = () => {
             display: false, // ラベル非表示
           },
           tooltip: {
-            enabled: false, // 暫定評価のためツールチップ非表示
+            enabled: true,
           },
         },
         hover: {
@@ -77,7 +77,7 @@ const createChart = () => {
             ctx.font = fontSize + "em 'Comic Sans MS', cursive";
             ctx.textBaseline = "middle";
 
-            const text = "?"; // テストサーバーのため評価は未確定
+            const text = "10"; // 評価：10
             const textX = Math.round((width - ctx.measureText(text).width) / 2);
             const textY = height / 2;
 
