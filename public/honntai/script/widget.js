@@ -47,6 +47,12 @@
     // 最近の更新（新しい順）
     recentUpdates: [
       {
+        title: "コラボ情報：B.Duckコラボ再登場（12/10〜1/6）を追加",
+        url: "/honntai/korabo/korabo.html",
+        date: "2026-12-11",
+        tag: "コラボ",
+      },
+      {
         title: "最新アップデート情報（12/10）",
         url: "/honntai/saisinn/saisinn.html",
         date: "2026-12-11",
