@@ -43,6 +43,7 @@ const HIDARI_MENU = [
 // ===== 最近の更新(新しい順。5件くらいがちょうどいい) =====
 const KOUSIN = [
   { date: "2026-12-11", title: "手記の加筆：12/10調整（叙事手法・倉庫拡張）", link: "/honntai/shukikahitsu/shukikahitsu.html" },
+  { date: "2026-12-11", title: "「編集者」ロイ・カフィ攻略を正式スペックに更新", link: "/honntai/sabaiba/hennsyuusya/hennsyuusya.html" },
   { date: "2026-12-03", title: "最新情報：12/3アップデート", link: "/honntai/saisinn/saisinn.html" },
   { date: "2026-12-03", title: "手記の加筆：新叙事手法・燐光症ハンターモード", link: "/honntai/shukikahitsu/shukikahitsu.html" },
   { date: "2026-12-03", title: "第五カレンダー：12/3アプデ・IJL最終週", link: "/honntai/karenda/karenda.html" },
