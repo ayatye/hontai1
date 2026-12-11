@@ -47,6 +47,24 @@
     // 最近の更新（新しい順）
     recentUpdates: [
       {
+        title: "最新アップデート情報（12/10）",
+        url: "/honntai/saisinn/saisinn.html",
+        date: "2026-12-11",
+        tag: "更新情報",
+      },
+      {
+        title: "第五カレンダー：12/10アップデート分を追加",
+        url: "/honntai/karenda/karenda.html",
+        date: "2026-12-11",
+        tag: "カレンダー",
+      },
+      {
+        title: "ミニゲーム「荘園ころころ」を追加（ランキング・シェア対応）",
+        url: "/honntai/asobi/korokoro.html",
+        date: "2026-12-09",
+        tag: "あそび",
+      },
+      {
         title: "最新アップデート情報（12/3）",
         url: "/honntai/saisinn/saisinn.html",
         date: "2026-12-03",
