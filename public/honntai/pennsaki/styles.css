@@ -812,3 +812,10 @@ a {
 }
 .mode-guide h3 { font-size: 1.15em; line-height: 1.4; }
 .tips-box li strong { font-size: 1em; }
+
+/* ===== 2026-12-10 アプデ ===== */
+.notice-box { background: linear-gradient(135deg, #fff5f5, #ffe3e3); border-color: #e03131; }
+.notice-box::after { content: none; }
+.notice-box p { margin: 0 0 6px; }
+.notice-box p:last-child { margin-bottom: 0; }
+.notice-box strong { color: #c92a2a; }
