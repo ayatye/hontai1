@@ -42,17 +42,12 @@ const HIDARI_MENU = [
 
 // ===== 最近の更新(新しい順。5件くらいがちょうどいい) =====
 const KOUSIN = [
-<<<<<<< HEAD
   { date: "2026-12-11", title: "最新情報：12/10アップデート", link: "/honntai/saisinn/saisinn.html" },
-  { date: "2026-12-11", title: "第五カレンダー：12/10アプデ", link: "/honntai/karenda/karenda.html" },
-  { date: "2026-12-09", title: "ミニゲーム「荘園ころころ」", link: "/honntai/asobi/korokoro.html" },
-=======
   { date: "2026-12-11", title: "手記の加筆：12/10調整（叙事手法・倉庫拡張）", link: "/honntai/shukikahitsu/shukikahitsu.html" },
   { date: "2026-12-11", title: "「編集者」ロイ・カフィ攻略を正式スペックに更新", link: "/honntai/sabaiba/hennsyuusya/hennsyuusya.html" },
->>>>>>> origin/main
+  { date: "2026-12-11", title: "第五カレンダー：12/10アプデ", link: "/honntai/karenda/karenda.html" },
   { date: "2026-12-03", title: "最新情報：12/3アップデート", link: "/honntai/saisinn/saisinn.html" },
   { date: "2026-12-03", title: "手記の加筆：新叙事手法・燐光症ハンターモード", link: "/honntai/shukikahitsu/shukikahitsu.html" },
-  { date: "2026-11-30", title: "新サバイバー「編集者」ロイ・カフィ攻略を追加", link: "/honntai/sabaiba/hennsyuusya/hennsyuusya.html" },
 ];
 
 (function () {
