@@ -47,6 +47,12 @@
     // 最近の更新（新しい順）
     recentUpdates: [
       {
+        title: "手記の加筆：12/10の調整（叙事手法・気つけの箱・倉庫拡張）を追加",
+        url: "/honntai/shukikahitsu/shukikahitsu.html",
+        date: "2026-12-11",
+        tag: "モード攻略",
+      },
+      {
         title: "最新アップデート情報（12/3）",
         url: "/honntai/saisinn/saisinn.html",
         date: "2026-12-03",
