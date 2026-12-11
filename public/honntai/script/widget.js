@@ -47,6 +47,24 @@
     // 最近の更新（新しい順）
     recentUpdates: [
       {
+        title: "最新アップデート情報（12/10）",
+        url: "/honntai/saisinn/saisinn.html",
+        date: "2026-12-11",
+        tag: "更新情報",
+      },
+      {
+        title: "「編集者」ロイ・カフィ攻略を正式スペックに更新",
+        url: "/honntai/sabaiba/hennsyuusya/hennsyuusya.html",
+        date: "2026-12-11",
+        tag: "キャラ攻略",
+      },
+      {
+        title: "第五カレンダー：12/10アップデート分を追加",
+        url: "/honntai/karenda/karenda.html",
+        date: "2026-12-11",
+        tag: "カレンダー",
+      },
+      {
         title: "手記の加筆：12/10の調整（叙事手法・気つけの箱・倉庫拡張）を追加",
         url: "/honntai/shukikahitsu/shukikahitsu.html",
         date: "2026-12-11",
