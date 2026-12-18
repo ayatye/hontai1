@@ -47,6 +47,18 @@
     // 最近の更新（新しい順）
     recentUpdates: [
       {
+        title: "最新アップデート情報（12/17）",
+        url: "/honntai/saisinn/saisinn.html",
+        date: "2026-12-18",
+        tag: "更新情報",
+      },
+      {
+        title: "第五カレンダー：12/17アップデート分を追加",
+        url: "/honntai/karenda/karenda.html",
+        date: "2026-12-18",
+        tag: "カレンダー",
+      },
+      {
         title: "最新アップデート情報（12/10）",
         url: "/honntai/saisinn/saisinn.html",
         date: "2026-12-11",
