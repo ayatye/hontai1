@@ -47,6 +47,12 @@
     // 最近の更新（新しい順）
     recentUpdates: [
       {
+        title: "手記の加筆：クリスマスイベント「冬夜のプレゼント探し」を追加",
+        url: "/honntai/shukikahitsu/shukikahitsu.html",
+        date: "2026-12-18",
+        tag: "モード攻略",
+      },
+      {
         title: "最新アップデート情報（12/10）",
         url: "/honntai/saisinn/saisinn.html",
         date: "2026-12-11",
