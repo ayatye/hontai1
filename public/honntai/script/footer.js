@@ -611,7 +611,6 @@
               <li><a href="/honntai/tyousei/tyousei.html">キャラ調整・天賦調整</a></li>
               <li><a href="/honntai/ibento/ibento.html">イベント情報</a></li>
               <li><a href="/honntai/korabo/korabo.html">コラボ情報</a></li>
-              <li><a href="/honntai/yosou/koraboyosou.html">コラボ予想</a></li>
             </ul>
           </div>
 
