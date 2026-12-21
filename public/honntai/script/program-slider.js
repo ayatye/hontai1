@@ -3,6 +3,12 @@
   // 番組データ（新しい順）
   const programs = [
     {
+      title: "第五人格クリスマス直前情報番組",
+      image: "/honntai/images/programsidber/2026christmas/taitoru.jpeg",
+      url: "/honntai/idv-program-slider/2026christmas.html",
+      date: "2026.12.18",
+    },
+    {
       title: "第五人格情報発表番組～『分岐点』バージョン～",
       image: "/honntai/images/programsidber/2026bunkiten/taitoru.jpeg",
       url: "/honntai/idv-program-slider/2026bunkiten.html",
