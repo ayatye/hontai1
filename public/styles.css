@@ -827,7 +827,7 @@ h2 {
     display: none;
   }
   .bc-photo {
-    aspect-ratio: 2 / 1;
+    aspect-ratio: 16 / 10;
   }
   .bc-inner {
     grid-template-columns: 1fr;
@@ -1303,6 +1303,24 @@ h2 {
   grid-template-columns: minmax(0, 46%) 1fr;
   grid-template-rows: 1fr auto;
   align-items: center;
+}
+/* 最新情報：先頭記事の写真を大きく見せる */
+.news-hero__card.news-hero__card--photo {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto auto;
+}
+.news-hero__img.news-hero__img--photo {
+  grid-row: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+@media (max-width: 767px) {
+  .news-hero__img.news-hero__img--photo { width: 100%; height: auto; grid-row: auto; }
+  .news-hero__card--photo .news-hero__more { grid-column: 1; }
 }
 .news-hero__img.news-hero__img--banner {
   grid-row: 1 / 3;
