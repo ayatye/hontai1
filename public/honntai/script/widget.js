@@ -47,6 +47,30 @@
     // 最近の更新（新しい順）
     recentUpdates: [
       {
+        title: "最新アップデート情報（12/24）",
+        url: "/honntai/saisinn/saisinn.html",
+        date: "2026-12-24",
+        tag: "更新情報",
+      },
+      {
+        title: "第五カレンダー：12/24アップデート・秋季IJL決勝・COA Ⅹ祭典を追加",
+        url: "/honntai/karenda/karenda.html",
+        date: "2026-12-24",
+        tag: "カレンダー",
+      },
+      {
+        title: "12/18 クリスマス直前情報番組まとめを追加",
+        url: "/honntai/idv-program-slider/2026christmas.html",
+        date: "2026-12-21",
+        tag: "番組",
+      },
+      {
+        title: "イベント情報：クリスマスイベント2026「聖夜の魔法ツアー」を追加",
+        url: "/honntai/ibento/ibento.html",
+        date: "2026-12-18",
+        tag: "イベント",
+      },
+      {
         title: "最新アップデート情報（12/17）",
         url: "/honntai/saisinn/saisinn.html",
         date: "2026-12-18",
