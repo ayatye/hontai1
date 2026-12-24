@@ -166,15 +166,23 @@
       { t: "ストーリーテーマアイテム復刻", type: "ibento", s: "2026-12-10", e: "2027-01-03", link: "/honntai/idv-program-slider/2026bunkiten.html" },
       { t: "B.Duckコラボ復刻（「アヒルティブ」な毎日を！）", type: "korabo", s: "2026-12-10", e: "2027-01-06", link: "/honntai/korabo/korabo.html" },
       { t: "クリスマスイベント「聖夜の魔法ツアー」", type: "ibento", s: "2026-12-17", e: "2027-01-06", link: "/honntai/ibento/ibento.html" },
-      { t: "クリスマス1V4（期間限定モード）開始", type: "ibento", s: "2026-12-24", e: "2026-12-24", link: "/honntai/idv-program-slider/2026bunkiten.html" },
+      { t: "クリスマス期間限定モード（1V4にプレゼント取得）", type: "ibento", s: "2026-12-24", e: "2027-01-06", link: "/honntai/ibento/ibento.html" },
       { t: "サンリオキャラクターズコラボ第3弾開始", type: "korabo", s: "2026-12-31", e: "2026-12-31", link: "/honntai/idv-program-slider/2026bunkiten.html" },
       { t: "ローソンコラボ開始", type: "korabo", s: "2026-10-27", e: "2026-10-27", link: "/honntai/idv-program-slider/2026bunkiten.html" },
       { t: "アニメイトカフェコラボ開始（池袋・天王寺・名古屋）", type: "korabo", s: "2026-12-12", e: "2026-12-12", link: "/honntai/idv-program-slider/2026bunkiten.html" },
       { t: "ウェンディーズコラボ開始", type: "korabo", s: "2026-12-17", e: "2026-12-17", link: "/honntai/idv-program-slider/2026bunkiten.html" },
+      // 2026/12/24 アップデート告知より
+      { t: "元旦イベント「旧友たちの年越し会」", type: "ibento", s: "2026-12-24", e: "2027-01-06", link: "/honntai/ibento/ibento.html" },
+      { t: "「旧友たちの年越し会」年越しの夜ストーリー開放", type: "ibento", s: "2026-12-31", e: "2026-12-31", time: "23:00〜", link: "/honntai/ibento/ibento.html" },
+      { t: "演繹の星「レディ・ファウロ」-渦中のアリシア 登場", type: "ibento", s: "2026-12-24", e: "2026-12-24", link: "/honntai/ibento/ibento.html" },
+      { t: "深淵の秘宝Ⅲ〜Ⅸ 再登場", type: "ibento", s: "2026-12-24", e: "2027-02-21", link: "/honntai/ibento/ibento.html" },
+      { t: "COAシリーズ再登場（衣装・イベントショップ・ラッキーダイス）", type: "ibento", s: "2026-12-24", e: "2027-01-20", link: "/honntai/ibento/ibento.html" },
+      { t: "トゥルース&リーズニング 漁師-「夢の導き手」販売", type: "ibento", s: "2026-12-30", e: "2027-01-30", time: "10:00〜", link: "/honntai/ibento/ibento.html" },
+      { t: "キャラの日 二次開放（ポストマン）", type: "ibento", s: "2026-12-26", e: "2026-12-27", link: "/honntai/ibento/ibento.html" },
       // 2026/12/17 アップデート告知より
       { t: "期間限定公共マップ「冬夜の賛歌」", type: "ibento", s: "2026-12-17", e: "2027-01-28", link: "/honntai/ibento/ibento.html" },
       { t: "「冬夜の賛歌」年越し花火ショー", type: "ibento", s: "2026-12-31", e: "2026-12-31", time: "23:00〜", link: "/honntai/ibento/ibento.html" },
-      { t: "手記の加筆「冬夜のプレゼント探し」", type: "ibento", s: "2026-12-17", e: "2027-01-06", link: "/honntai/shukikahitsu/shukikahitsu.html" },
+      { t: "手記の加筆「冬夜のプレゼント探し」（1/13まで延長）", type: "ibento", s: "2026-12-17", e: "2027-01-13", link: "/honntai/shukikahitsu/shukikahitsu.html" },
       { t: "ボクシング・デーサプライズショップ（クリスマス衣装再登場）", type: "ibento", s: "2026-12-17", e: "2027-01-06", link: "/honntai/ibento/ibento.html" },
       { t: "出版編集者キャラパック（20%オフ）", type: "ibento", s: "2026-12-17", e: "2026-12-30", link: "/honntai/ibento/ibento.html" },
       { t: "キャラの日 二次開放（庭師・復讐者・昆虫学者・「女王蜂」）", type: "ibento", s: "2026-12-25", e: "2026-12-27", link: "/honntai/ibento/ibento.html" },
@@ -248,7 +256,20 @@
           "2026-12-06": [["12:00", "AXIZ vs SZ"], ["14:00", "AWG vs DFM"], ["16:00", "FL vs QTD"], ["18:00", "ZETA vs RC"]],
         },
       },
-      { t: "Fan Meeting＆2026秋季IJL決勝戦「荘園クリスマスマーケット」", s: "2026-12-26", e: "2026-12-28", place: "神戸国際展示場 1・2号館", link: "/honntai/idv-program-slider/2026bunkiten.html" },
+      {
+        t: "Fan Meeting＆2026秋季IJL決勝戦「荘園クリスマスマーケット」", s: "2026-12-26", e: "2026-12-28", place: "神戸国際展示場 1・2号館", link: "/honntai/idv-program-slider/2026bunkiten.html",
+        note: "出場6戦隊：FL・RC・DFM・AXIZ・ZETA・QTD。優勝でCOA Ⅹワールド決勝グループ戦へ",
+        matches: {
+          "2026-12-26": [["M1", "FL vs RC"], ["M2", "DFM vs AXIZ"], ["M3", "ZETA vs QTD"]],
+          "2026-12-27": [["M4", "M2/3敗者 vs M1勝者"], ["M5", "M2勝者 vs M3勝者"], ["M6", "M2/3敗者 vs M4勝者"]],
+          "2026-12-28": [["M7", "M5敗者 vs M6勝者"], ["決勝", "M5勝者 vs M7勝者"]],
+        },
+      },
+      // COA Ⅹ（Call of the Abyss Ⅹ）祭典
+      { t: "COA Ⅹ 祭典【愚人の船】ウォーミングアップ", s: "2026-12-24", e: "2026-12-31", link: "/honntai/ibento/ibento.html" },
+      { t: "COA Ⅹ 祭典エントリー受付", s: "2026-12-24", e: "2027-01-10", link: "/honntai/ibento/ibento.html" },
+      { t: "COA Ⅹ 祭典予選【故障区域】", s: "2026-12-31", e: "2027-01-14", link: "/honntai/ibento/ibento.html" },
+      { t: "COA Ⅹ 祭典昇段戦【校正の間】（日本はTOP6が地区予選へ）", s: "2027-01-14", e: "2027-01-21", link: "/honntai/ibento/ibento.html" },
       { t: "秋季IJL決勝戦イベント（ゲーム内の予測・観戦）", s: "2026-12-17", e: "2027-01-13", link: "/honntai/ibento/ibento.html" },
       { t: "決勝戦 大会予測（優勝戦隊・FMVP）", s: "2026-12-17", e: "2026-12-26", time: "8:59締切", link: "/honntai/ibento/ibento.html" },
       { t: "決勝戦 キャラ無料開放", s: "2026-12-24", e: "2026-12-28", link: "/honntai/ibento/ibento.html" },
@@ -329,9 +350,10 @@
   function eventsOn(day) {
     return events
       .filter((e) => e.s <= day && day <= e.e && onDay(e, day))
-      // 大会を一番上に。次に「その日に始まるもの」、そのあと種類順・開始日順
+      // 大会を一番上に（その日の対戦カードがある大会が先頭）。次に「その日に始まるもの」、そのあと種類順・開始日順
       .sort((a, b) =>
         (a.type === "taikai" ? 0 : 1) - (b.type === "taikai" ? 0 : 1) ||
+        (a.matches && a.matches[day] ? 0 : 1) - (b.matches && b.matches[day] ? 0 : 1) ||
         (a.s === day ? 0 : 1) - (b.s === day ? 0 : 1) ||
         TYPE_ORDER[a.type] - TYPE_ORDER[b.type] ||
         (a.s < b.s ? -1 : 1));
