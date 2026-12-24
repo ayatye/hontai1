@@ -42,6 +42,7 @@ const HIDARI_MENU = [
 
 // ===== 最近の更新(新しい順。5件くらいがちょうどいい) =====
 const KOUSIN = [
+  { date: "2026-12-24", title: "イベント：Call of the Abyss Ⅹ", link: "/honntai/ibento/ibento.html" },
   { date: "2026-12-24", title: "最新情報：12/24アップデート", link: "/honntai/saisinn/saisinn.html" },
   { date: "2026-12-24", title: "手記の加筆：燐光症の悪夢更新", link: "/honntai/shukikahitsu/shukikahitsu.html" },
   { date: "2026-12-24", title: "第五カレンダー：12/24アプデ・COA Ⅹ", link: "/honntai/karenda/karenda.html" },
