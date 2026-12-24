@@ -47,6 +47,12 @@
     // 最近の更新（新しい順）
     recentUpdates: [
       {
+        title: "手記の加筆：燐光症の悪夢更新（無光の領域・原鉱解体・新詞章）を追加",
+        url: "/honntai/shukikahitsu/shukikahitsu.html",
+        date: "2026-12-24",
+        tag: "モード攻略",
+      },
+      {
         title: "最新アップデート情報（12/17）",
         url: "/honntai/saisinn/saisinn.html",
         date: "2026-12-18",

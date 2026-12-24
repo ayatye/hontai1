@@ -42,6 +42,7 @@ const HIDARI_MENU = [
 
 // ===== 最近の更新(新しい順。5件くらいがちょうどいい) =====
 const KOUSIN = [
+  { date: "2026-12-24", title: "手記の加筆：燐光症の悪夢更新", link: "/honntai/shukikahitsu/shukikahitsu.html" },
   { date: "2026-12-18", title: "最新情報：12/17アップデート", link: "/honntai/saisinn/saisinn.html" },
   { date: "2026-12-18", title: "手記の加筆：冬夜のプレゼント探し", link: "/honntai/shukikahitsu/shukikahitsu.html" },
   { date: "2026-12-18", title: "第五カレンダー：12/17アプデ", link: "/honntai/karenda/karenda.html" },
