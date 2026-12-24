@@ -42,13 +42,12 @@ const HIDARI_MENU = [
 
 // ===== 最近の更新(新しい順。5件くらいがちょうどいい) =====
 const KOUSIN = [
+  { date: "2026-12-24", title: "最新情報：12/24アップデート", link: "/honntai/saisinn/saisinn.html" },
   { date: "2026-12-24", title: "手記の加筆：燐光症の悪夢更新", link: "/honntai/shukikahitsu/shukikahitsu.html" },
+  { date: "2026-12-24", title: "第五カレンダー：12/24アプデ・COA Ⅹ", link: "/honntai/karenda/karenda.html" },
+  { date: "2026-12-21", title: "12/18 クリスマス直前情報番組まとめ", link: "/honntai/idv-program-slider/2026christmas.html" },
+  { date: "2026-12-18", title: "イベント：聖夜の魔法ツアー", link: "/honntai/ibento/ibento.html" },
   { date: "2026-12-18", title: "最新情報：12/17アップデート", link: "/honntai/saisinn/saisinn.html" },
-  { date: "2026-12-18", title: "手記の加筆：冬夜のプレゼント探し", link: "/honntai/shukikahitsu/shukikahitsu.html" },
-  { date: "2026-12-18", title: "第五カレンダー：12/17アプデ", link: "/honntai/karenda/karenda.html" },
-  { date: "2026-12-11", title: "最新情報：12/10アップデート", link: "/honntai/saisinn/saisinn.html" },
-  { date: "2026-12-11", title: "手記の加筆：12/10調整（叙事手法・倉庫拡張）", link: "/honntai/shukikahitsu/shukikahitsu.html" },
-  { date: "2026-12-11", title: "「編集者」ロイ・カフィ攻略を正式スペックに更新", link: "/honntai/sabaiba/hennsyuusya/hennsyuusya.html" },
 ];
 
 (function () {
