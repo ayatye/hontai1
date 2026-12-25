@@ -1,0 +1,54 @@
+{
+const SL={kokugo:'国語',sansu:'算数',rika:'理科',shakai:'社会'},slug=s=>Object.keys(SL).find(k=>SL[k]===s);
+const {fix,best,share,$,$$,V,S,save,snd,noise,stampHTML,hana,maru,batsu,wait,mmss,next,shuf,head,bindName,record,nameNote,ink,VW}=K;
+const DK='otona-shou-exam',MIN=30,sec=(s,n)=>n>1?EXAM[s].r[n-2]:EXAM[s].s,all=(s,n)=>sec(s,n).flatMap(x=>x.q),NUM='①②③④⑤⑥⑦⑧';
+let D=null;const load=()=>{try{D=JSON.parse(localStorage.getItem(DK))}catch(e){}if(D&&!EXAM[D.s])D=null;if(D)D.n=D.n||1},keep=()=>{try{D?localStorage.setItem(DK,JSON.stringify(D)):localStorage.removeItem(DK)}catch(e){}};load();
+for(const s in EXAM){const o=S.exam[s];if(o&&!Object.keys(S.r).some(k=>k.startsWith('ex-'+s)))S.r[`ex-${s}-1`]=o} // 前の版の記録は第1回へ
+const N=s=>String(s??'').normalize('NFKC').replace(/[\s,、。・「」()]/g,'').replace(/[−–]/g,'-').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).toLowerCase();
+const right=(q,v)=>{if(q.t==='c')return v===q.a[0];let x=N(v);if(!x)return false;if(q.t==='n'){if(q.u)x=x.replace(N(q.u),'');x=x.replace(/^(\d.*?)[^\d]+$/,'$1');if(!q.f)return q.a.some(a=>x!==''&&Number(x)===Number(a))}return q.a.some(a=>N(a)===x)};
+const frac=t=>t.replace(/@(\d+)\/(\d+)@/g,'<span class="fr"><i>$1</i><i>$2</i></span>');
+const clock=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+const left=()=>Math.max(0,(D.end-Date.now())/1000);
+
+function gachi(){next();K.at('');const tk=Object.keys(EXAM);
+ V.innerHTML=`<div class="paper"><div class="hd" style="grid-template-columns:1fr"><h2>30分テスト</h2></div><p>本気のテストです。4〜6年生で習うことから出ます。1教科100点、時間は30分。同じ回は、だれが受けても同じ問題です。</p>${D?`<div class="cm"><b>まだ終わっていないテストがあります</b><p style="margin:4px 0 10px">${D.s} 第${D.n}回　${D.done?'丸つけの とちゅう':left()?`のこり ${mmss(left())}`:'時間切れ'}</p><button class="btn" id="cont">つづきをする</button></div>`:''}<table class="gt"><tr><th></th>${tk.map(s=>`<th style="background:${EXAM[s].c};color:#fff">${s}</th>`).join('')}<th>合計</th></tr>${Array.from({length:10},(_,i)=>{const r=tk.map(s=>S.r[`ex-${s}-${i+1}`]);return`<tr><th>第${i+1}回</th>${tk.map((s,k)=>`<td><button data-h="${slug(s)}-${i+1}" aria-label="${s} 第${i+1}回" class="pen ${r[k]?'dn':''}">${r[k]?r[k].p:'受ける'}</button></td>`).join('')}<td class="pen">${r.some(Boolean)?r.reduce((a,x)=>a+(x?x.p:0),0):''}</td></tr>`}).join('')}</table></div>`;
+ if(D)$('#cont').onclick=()=>{K.at(slug(D.s)+'-'+D.n);D.done?mark():paper()};$('.gt').onclick=e=>{const b=e.target.closest('[data-h]');if(b)location.hash=b.dataset.h}}
+function cover(s,n){K.at(slug(s)+'-'+n);if(D&&D.s===s&&D.n===n)return D.done?mark():paper();next();snd.paper();V.innerHTML=`<div class="paper cov" style="border-top:18px solid ${EXAM[s].c}"><p>おとなの小学校　30分テスト　第${n}回</p><h2 class="pen" style="color:${EXAM[s].c}">${s}</h2><ul><li>時間は30分。始めたら、とちゅうで止められません。</li><li>スマホで調べたり、電卓を使ったりしません。計算用の紙は使えます。</li><li>わからない問題は、とばして先へ進みます。</li><li>文章で答える問題${s==='国語'?'と漢字':''}は、終わった後に、答えを見て自分で丸をつけます。</li></ul>${D?`<p style="color:var(--red)">始めると、とちゅうの${D.s} 第${D.n}回のテストは消えます。</p>`:''}<div class="row"><button class="btn" id="st">はじめ</button><button class="btn b" id="bk">もどる</button></div></div>`;scrollTo(0,0);$('#bk').onclick=()=>location.hash='gachi';
+ $('#st').onclick=()=>{snd.chime();D={s,n,start:Date.now(),end:Date.now()+MIN*60000,A:all(s,n).map(q=>q.t==='k'?[...q.a[0]].map(()=>[]):''),O:fix(`ex${s}${n}`,()=>all(s,n).map(q=>q.t==='c'?shuf(q.a):0))};keep();paper()}}
+function body(lock){let i=-1;return sec(D.s,D.n).map((x,n)=>`<section class="dai"><h3><b>${n+1}</b><span>${x.h}<small>（${x.q.reduce((a,q)=>a+q.p,0)}点）</small></span></h3>${x.b||''}${x.q.map((q,j)=>{i++;const v=D.A[i],dis=lock?'disabled':'';return`<div class="q" id="q${i}"><span class="no">${NUM[j]}</span><p>${frac(q.q)} <small class="pp">${q.p}点</small></p>${q.g?q.g.replace('<svg','<svg class="fig"'):''}${
+ q.t==='c'?`<div class="ch">${D.O[i].map(c=>`<button ${dis} data-i="${i}" data-c="${c}" aria-pressed="${c===v}">${c}</button>`).join('')}</div>`:
+ q.t==='k'?`<div class="kw">${v.map((_,k)=>`<canvas class="cell" data-i="${i}" data-k="${k}" aria-label="漢字を書くます"></canvas>`).join('')}${lock?'':`<button class="btn b" data-clr="${i}">消す</button>`}</div>`:
+ q.t==='w'?`<textarea id="a${i}" data-i="${i}" rows="3" ${dis} aria-label="答え"></textarea>`:
+ `<input type="text" id="a${i}" data-i="${i}" ${dis} ${q.t==='n'&&!q.f?'inputmode="decimal"':''} autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="答え"> ${q.u||''}`}</div>`}).join('')}</section>`).join('')}
+function fill(){$$('[data-i]').forEach(e=>{if(e.matches('input,textarea'))e.value=D.A[e.dataset.i];if(e.matches('canvas'))ink(e,D.A[e.dataset.i][e.dataset.k])})}
+const empty=v=>Array.isArray(v)?v.every(s=>!s.length):!String(v).trim();
+function paper(){if(left()<=0)return submit(true);const me=next(),Q=all(D.s,D.n);
+ V.innerHTML=`<div class="bar"><span>${D.s}</span><span id="cnt"></span><b id="clk" class="pen"></b></div><div class="paper ex">${head(D.s+'　第'+D.n+'回')}${body(false)}<div class="after"><button class="btn" id="go">先生に出す</button></div></div>`;bindName();fill();scrollTo(0,0);
+ let last=99;const upd=()=>{if(me!==K.run())return clearInterval(iv);const l=left();$('#clk').textContent='のこり '+clock(l);$('.bar').classList.toggle('hot',l<300);if(l<=300&&last>300)noise(.3,2600,.3,8);last=l;if(l<=0){clearInterval(iv);submit(true)}},iv=setInterval(upd,500);last=left();upd();
+ const cnt=()=>{const n=D.A.filter(v=>!empty(v)).length;$('#cnt').textContent=`${n} / ${Q.length}問`;return Q.length-n};cnt();let sure=0;const go=$('#go'),un=()=>{if(sure){sure=0;go.textContent='先生に出す'}};
+ $$('input[data-i],textarea').forEach(e=>e.oninput=()=>{D.A[e.dataset.i]=e.value;keep();cnt();un()});
+ V.onclick=e=>{const b=e.target.closest('.ch [data-c]'),c=e.target.closest('[data-clr]');if(b){const i=b.dataset.i;D.A[i]=D.A[i]===b.dataset.c?'':b.dataset.c;$$('button',b.parentNode).forEach(x=>x.setAttribute('aria-pressed',x.dataset.c===D.A[i]));snd.key();keep();cnt();un()}
+  if(c){const i=c.dataset.clr;D.A[i]=D.A[i].map(()=>[]);$$(`canvas[data-i="${i}"]`).forEach(x=>ink(x,[]));keep();cnt()}};
+ $$('canvas.cell').forEach(c=>{let s=null;const L=()=>D.A[c.dataset.i][c.dataset.k],pt=e=>{const r=c.getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(3),+((e.clientY-r.top)/r.height).toFixed(3)]};c.onpointerdown=e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}s=[pt(e)];L().push(s);ink(c,L());noise(.07,3200,.12)};c.onpointermove=e=>{if(s){s.push(pt(e));ink(c,L())}};c.onpointerup=c.onpointercancel=()=>{if(s){s=null;keep();cnt();un()}}});
+ go.onclick=()=>{const b=cnt();if(!sure){sure=1;go.textContent=b?`空らん${b}つ。このまま出す`:'見直しはすみましたか。出す';return}submit(false)}}
+function submit(t){D.done=1;D.used=Math.min(MIN*60,(Date.now()-D.start)/1000);D.M=all(D.s,D.n).map((q,i)=>q.t==='w'?(empty(D.A[i])?q.r.map(()=>0):null):q.t==='k'?(empty(D.A[i])?0:null):right(q,D.A[i])?1:0);D.late=t;keep();snd.chime();mark()}
+const pts=(q,m)=>q.t==='w'?(m||[]).reduce((a,x,k)=>a+(x?q.r[k][1]:0),0):m?q.p:0;
+function mark(){const me=next(),Q=all(D.s,D.n);V.onclick=null;
+ V.innerHTML=`<div class="bar"><span>${D.s}　丸つけ</span><b id="rest" class="pen"></b></div><div class="paper ex">${head(D.s+'　第'+D.n+'回')}<div id="sum"><p>${D.late?'30分たちました。えんぴつを置いてください。':'テストを集めました。'}<b>赤いわくの問題は、答えを見て、自分で丸をつけてください。</b></p></div>${body(true)}<div class="after" id="af"></div></div>`;bindName();fill();scrollTo(0,0);
+ const put=i=>{const b=$('#q'+i),q=Q[i],m=D.M[i];$$('.mk,.fix,.self,.tri',b).forEach(x=>x.remove());b.classList.toggle('todo',m===null||(q.t==='w'&&m.includes(null)));
+  if(q.t==='w'){const f=pts(q,m),dn=m&&!m.includes(null);if(dn)b.insertAdjacentHTML('afterbegin',f===q.p?maru():f?`<svg class="mk tri" viewBox="0 0 64 62"><path pathLength="1" d="M32 8L56 52L8 53L33 7"/></svg>`:batsu());
+   b.insertAdjacentHTML('beforeend',`<div class="self"><p>答えの例　<b class="pen">${q.m}</b></p>${empty(D.A[i])?'<p>空らんなので、0点です。</p>':q.r.map((r,k)=>`<div class="cr"><span>${r[0]}（${r[1]}点）</span><button data-w="${i}" data-k="${k}" data-v="1" aria-pressed="${m?m[k]===1:false}">○</button><button data-w="${i}" data-k="${k}" data-v="0" aria-pressed="${m?m[k]===0:false}">✓</button></div>`).join('')}</div>`);return}
+  if(q.t==='k'){if(m!==null)b.insertAdjacentHTML('afterbegin',m?maru():batsu());b.insertAdjacentHTML('beforeend',`<div class="self"><div class="cr"><span>答え　<b class="ka">${q.a[0]}</b></span>${empty(D.A[i])?'':`<button data-w="${i}" data-v="1" aria-pressed="${m===1}">○</button><button data-w="${i}" data-v="0" aria-pressed="${m===0}">✓</button>`}</div></div>`);return}
+  b.insertAdjacentHTML('afterbegin',m?maru():batsu());b.insertAdjacentHTML('beforeend',(m?'':`<div class="fix pen">${q.a[0]}${q.u||''}</div>`)+(q.e?`<p class="tri ex">${q.e}</p>`:''))};
+ Q.forEach((_,i)=>put(i));snd.maru();
+ const rest=()=>{const n=D.M.filter(m=>m===null||(Array.isArray(m)&&m.includes(null))).length;$('#rest').textContent=n?`自分で丸つけ、あと${n}問`:'丸つけ、おわり';
+  $('#af').innerHTML=n?`<button class="btn b" id="jp">つぎの丸つけへ</button>`:'<button class="btn" id="fin">点数をつける</button>';if(n)$('#jp').onclick=()=>$('.todo').scrollIntoView({block:'center',behavior:'smooth'});else $('#fin').onclick=fin;$('#rest').onclick=()=>($('.todo')||$('#fin'))?.scrollIntoView({block:'center',behavior:'smooth'})};rest();
+ V.onclick=e=>{const b=e.target.closest('[data-w]');if(!b||!D)return;const i=+b.dataset.w,v=+b.dataset.v;if(Q[i].t==='w'){D.M[i]=D.M[i]||Q[i].r.map(()=>null);D.M[i][b.dataset.k]=v}else D.M[i]=v;v?snd.maru():snd.batsu();put(i);keep();rest()};
+ function fin(){const s=D.s,n=D.n,X=sec(s,n);let i=0;const sc=X.map(x=>{const f=x.q.reduce((a,q)=>a+q.p,0),g=x.q.reduce((a,q)=>a+pts(q,D.M[i++]),0);return[x.h,g,f]}),p=sc.reduce((a,x)=>a+x[1],0),used=D.used;V.onclick=null;$('.bar').remove();$$('.cr button').forEach(b=>b.disabled=true);D=null;keep();
+  $('#pt').textContent=p;record(()=>{if(p===100)S.stamps++;best(`ex-${s}-${n}`,p,used);const o=S.exam[s];if(!o||p>o.p)S.exam[s]={p,t:used}});
+  const w=[...sc].sort((a,b)=>a[1]/a[2]-b[1]/b[2])[0];
+  $('#sum').innerHTML=`<div class="rs">${stampHTML(p===100?'たいへん<br>よく<br>できました':p>=80?'よく<br>できました':p>=60?'がんばり<br>ました':'もう少し')}<p><b class="pen">${p}点</b><br>かかった時間 ${mmss(used)}</p></div>${sc.map((x,n)=>`<div class="sb"><span>${n+1}</span><i><u style="width:${x[1]/x[2]*100}%"></u></i><b>${x[1]} / ${x[2]}</b></div>`).join('')}<p class="pen" style="color:var(--red);font-size:19px">${p===100?'満点です。先生から言うことは、何もありません。':`おしかったのは、大問${sc.indexOf(w)+1}。下の答えとかいせつを読んで、見直しておきましょう。`}</p>${nameNote()}`;
+  $('#af').innerHTML='<div class="row"><button class="btn" id="cp">共有する</button><button class="btn b" id="ot">ほかのテストを受ける</button></div>';$('#ot').onclick=()=>location.hash='gachi';$('#cp').onclick=()=>share(`30分テスト ${s} 第${n}回`,p,used,$('#cp'),slug(s)+'-'+n);scrollTo(0,0);snd.stamp();if(p===100){$('.paper').insertAdjacentHTML('beforeend',hana());snd.chime()}}}
+for(const k in SL)K.X[k]=n=>cover(SL[k],n);
+Object.assign(VW,{gachi});
+}
